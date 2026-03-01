@@ -1,8 +1,8 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
 import { Link } from "react-scroll";
+import { SmartLink } from "@/components/ui";
 
 import { HEADER_SIZE } from "@/config";
 import { GoBackButton } from "./GoBackButton";
@@ -33,9 +33,9 @@ export const TermsAndConditions = () => (
           </p>
           <p className="compliance__par">
             We operate the website &nbsp;
-            <NextLink className="compliance__link" href="/" target="_blank">
+            <SmartLink className="compliance__link" href="/" target="_blank">
               https://www.aristobyte.com
-            </NextLink>
+            </SmartLink>
             (the &#39;Site&#39;), as well as any other related products and
             services that refer or link to these legal terms (the &#39;Legal
             Terms&#39;) (collectively, the &#39;Services&#39;).
@@ -44,33 +44,33 @@ export const TermsAndConditions = () => (
             <li>
               <p className="compliance__par">
                 Online Contact Form:&nbsp;
-                <NextLink className="compliance__link" href="/contact">
+                <SmartLink className="compliance__link" href="/contact">
                   https://aristobyte.com/contact
-                </NextLink>
+                </SmartLink>
               </p>
             </li>
             <li>
               <p className="compliance__par">
                 Email:&nbsp;
-                <NextLink
+                <SmartLink
                   className="compliance__link"
                   href="mailto:info@aristobyte.com"
                   target="_blank"
                 >
                   info@aristobyte.com
-                </NextLink>
+                </SmartLink>
               </p>
             </li>
             <li>
               <p className="compliance__par">
                 Phone:&nbsp;
-                <NextLink
+                <SmartLink
                   className="compliance__link"
                   href="tel:+48-451-652-749"
                   target="_blank"
                 >
                   (+48) 451 652 749
-                </NextLink>
+                </SmartLink>
               </p>
             </li>
           </ul>
@@ -404,13 +404,13 @@ export const TermsAndConditions = () => (
             If you wish to make any use of the Services, Content, or Marks other
             than as set out in this section or elsewhere in our Legal Terms,
             please address your request to:&nbsp;
-            <NextLink
+            <SmartLink
               className="compliance__link"
               href="mailto:info@aristobyte.com"
               target="_blank"
             >
               info.aristobyte@gmail.com
-            </NextLink>
+            </SmartLink>
             . If we ever grant you the permission to post, reproduce, or
             publicly display any part of our Services or Content, you must
             identify us as the owners or licensors of the Services, Content, or
@@ -1277,33 +1277,33 @@ export const TermsAndConditions = () => (
             <li>
               <p className="compliance__par">
                 Online Contact Form:&nbsp;
-                <NextLink className="compliance__link" href="/contact">
+                <SmartLink className="compliance__link" href="/contact">
                   https://aristobyte.com/contact
-                </NextLink>
+                </SmartLink>
               </p>
             </li>
             <li>
               <p className="compliance__par">
                 Email:&nbsp;
-                <NextLink
+                <SmartLink
                   className="compliance__link"
                   href="tel:info@aristobyte.com"
                   target="_blank"
                 >
                   info@aristobyte.com
-                </NextLink>
+                </SmartLink>
               </p>
             </li>
             <li>
               <p className="compliance__par">
                 Phone:&nbsp;
-                <NextLink
+                <SmartLink
                   className="compliance__link"
                   href="tel:+48-451-652-749"
                   target="_blank"
                 >
                   (+48) 451 652 749
-                </NextLink>
+                </SmartLink>
               </p>
             </li>
           </ul>

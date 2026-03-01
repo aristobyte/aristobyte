@@ -112,6 +112,7 @@
     background: rgba(255, 255, 255, 0.04);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 10px;
+    color: $white-color;
     display: inline-flex;
     height: 34px;
     justify-content: center;
@@ -123,9 +124,6 @@
       transform: translateY(-2px);
     }
 
-    img {
-      filter: brightness(0) invert(1);
-    }
   }
 
   &__social--github {

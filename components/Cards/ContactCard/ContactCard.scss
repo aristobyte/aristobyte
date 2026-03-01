@@ -1,0 +1,36 @@
+@use "../../../styles/settings" as *;
+
+.contact-card {
+  @include regularShadow;
+  & {
+    background-color: $black-flat-color;
+    border-radius: $border-radius-standard;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    justify-content: space-between;
+    padding: 24px;
+  }
+
+  &__title {
+    color: $white-color;
+    font-family: $font-righteous;
+    font-size: 20px;
+  }
+
+  &__value {
+    color: $white-color;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  &__description {
+    @include description;
+    text-align: left;
+  }
+
+  &__link {
+    @include button;
+    align-self: flex-start;
+  }
+}

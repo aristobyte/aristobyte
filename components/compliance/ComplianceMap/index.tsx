@@ -1,12 +1,10 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
 
-import { Icons } from "@aristobyte-ui/utils";
+import { Section, SmartLink } from "@/components";
 import { useTranslate } from "@/context";
-import { Section } from "@/components/Section";
-import { SectionNamespace, Config } from "@/config";
+import { SectionNamespace, Config, Icons } from "@/config";
 
 import "./ComplianceMap.scss";
 
@@ -34,14 +32,14 @@ export const ComplianceMap = () => {
         <ul className="compliance-map__list">
           {Config.compliance.main.list.map(({ id, href }) => (
             <li key={id}>
-              <NextLink href={href} className="compliance-map__link">
+              <SmartLink href={href} className="compliance-map__link">
                 <span className="compliance-map__link-text">
                   {t(`compliance.main.list.${id}`)}
                 </span>
                 <span className="compliance-map__link-icon">
                   <Icons.ArrowRight />
                 </span>
-              </NextLink>
+              </SmartLink>
             </li>
           ))}
         </ul>

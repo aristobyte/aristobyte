@@ -4,9 +4,12 @@
   --slider-gap: 14px;
   --slider-peek: 0px;
   --slider-transition: 420ms;
+  background-color: $black-flat-color-opacity;
+  border-radius: 14px;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 14px;
 
   &__title {
     color: $white-color;
@@ -100,6 +103,7 @@
   }
 
   &__track {
+    align-items: stretch;
     display: flex;
     gap: var(--slider-gap);
     transition-property: transform;
@@ -118,7 +122,9 @@
     & {
       border: 1px solid rgba($black-flat-color, 0.7);
       border-radius: 12px;
+      display: flex;
       overflow: hidden;
+      min-height: 100%;
       width: 100%;
     }
   }
@@ -126,20 +132,21 @@
   &__dots {
     align-items: center;
     display: flex;
-    gap: 8px;
+    gap: 6px;
     justify-content: center;
   }
 
   &__dot {
-    background: rgba(255, 255, 255, 0.25);
-    border-radius: 999px;
-    height: 8px;
+    background: linear-gradient(145deg, #fec80038, #e95f3224), #0c101ae6;
+    border-radius: 4px;
+    border: 1px solid rgba(241, 142, 53, 0.7);
+    height: 14px;
     transition: all 220ms ease;
-    width: 8px;
+    width: 14px;
 
     &[data-active="true"] {
       background: $logo-color-2;
-      width: 22px;
+      width: 14px * 2.75;
     }
   }
 }

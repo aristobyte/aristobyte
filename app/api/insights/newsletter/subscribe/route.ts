@@ -21,7 +21,9 @@ type RequestBodyType = {
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const normalizeTopics = (topics?: NewsletterTopicsType): NewsletterTopicsType => ({
+const normalizeTopics = (
+  topics?: NewsletterTopicsType,
+): NewsletterTopicsType => ({
   releaseNotes: Boolean(topics?.releaseNotes),
   majorPosts: Boolean(topics?.majorPosts),
 });
@@ -80,7 +82,10 @@ export async function POST(request: NextRequest) {
       source,
       createdAt: new Date().toISOString(),
       userAgent: request.headers.get("user-agent") ?? undefined,
-      ip: request.headers.get("x-forwarded-for") ?? request.headers.get("x-real-ip") ?? undefined,
+      ip:
+        request.headers.get("x-forwarded-for") ??
+        request.headers.get("x-real-ip") ??
+        undefined,
     });
 
     try {

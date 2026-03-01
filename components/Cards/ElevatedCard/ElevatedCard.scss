@@ -1,0 +1,70 @@
+@use "../../../styles/settings" as *;
+
+.elevated-card {
+  @include lightShadow;
+  & {
+    align-items: center;
+    background: linear-gradient(135deg, #14151b, #1c1d24);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: $border-radius-standard;
+    display: flex;
+    flex: 1 1 100%;
+    flex-direction: column;
+    gap: 30px;
+    justify-content: flex-start;
+    min-width: 220px;
+    padding: 20px;
+    transition: all 250ms ease;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-6px);
+  }
+
+  &__icon {
+    @include regularShadow;
+    & {
+      border-radius: 50%;
+      display: flex;
+      overflow: hidden;
+      padding: 15px;
+      position: relative;
+      width: 50px;
+    }
+
+    &::before {
+      background: $logo-gradient;
+      content: "";
+      height: 100%;
+      left: 50%;
+      opacity: 0.2;
+      position: absolute;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      width: 100%;
+    }
+
+    > * {
+      position: relative;
+      width: 100%;
+      z-index: 1;
+    }
+
+    svg {
+      width: 100%;
+    }
+  }
+
+  &__title {
+    color: $white-color;
+    font-family: $font-righteous;
+    font-size: 32px;
+    text-align: center;
+  }
+
+  &__description {
+    @include description;
+    text-align: center;
+  }
+}

@@ -1,13 +1,17 @@
-- refactor the components (Namings are confusing and code dups exist)
-- header moving up
 - refactor and move content to translation and the urls etc to Config
-- create 404 page
-- add link to compliance documents and enhance the busy styling
-- hide scrollbar in the menu (on open there is a scrollbar flickering) - totally hide it
-- What We Create - for this section we should be handling the mobile view in a way all the buttons are next to each other - maybe icons should be used or what?
-- Fix dropdown
-- fix Engineering Notes page (some of the info is malformed) - if possible fetch real time data
+- compliance documents enhance the busy styling
 - Fix the urls for Open Source Radar and add more components if possible
 - newsletter - templates, other then subscribe
 - discussions to be added in aristobyte-ui github/discussion link (in github)
 - translations (other languages + dropdown)
+- Translations on server side - we should be able to have a static page once viewing the source
+- because of the init logo video the view source is gone SEO 👎
+- Enhance overall SEO in other possible ways if it can be enhanced even more
+- Smart links - all the externals should have tagert set to blank
+- AristoTheme route icon
+- Read CHANGELOG.mds from urls like: https://raw.githubusercontent.com/aristobyte/aristo-theme-vscode-extension/refs/heads/master/CHANGELOG.md and display them inside engineering-notes
+- make header opacity 100% once the burger appears, this is to achieve a more common mobile designs
+- change the name of label to labelKey same for title description etc... if they use a translation key isntead of the contnet itself.
+- move all the lalelKey or titleKey into confis instead of having them hardcoded.
+- fix the dirty structure of the translations and config objects. Keep everything sorted for given route section in config, while in the translations get rid of duplications instead of recreating the same structure of the config object.
+- Remove the DROPDOWN component from Header instead use a big menu for desktop which contains not only links but is a big thing with icons etc... remove the dropdown in the apps - instead use just link since we have now modals for each of the app

@@ -1,0 +1,30 @@
+@use "../../styles/settings" as *;
+
+.message-box {
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-width: 600px;
+  padding: 14px 16px;
+  text-align: left;
+
+  &--info {
+    background: rgba($logo-color-3, 0.08);
+    border: 1px solid rgba($logo-color-3, 0.35);
+  }
+
+  &__title {
+    color: $white-color;
+    font-family: $font-righteous;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+
+  &__description {
+    color: $grey-dark-color;
+    font-family: $font-work-sans;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}

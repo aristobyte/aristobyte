@@ -54,7 +54,8 @@ $media-xs: 480px;
 $media-sm: 640px;
 $media-md: 900px;
 $media-lg: 1200px;
-$media-tablet: $media-md;
+
+$media-tablet: 768px;
 
 @mixin textRegularShadow {
   text-shadow: 0px 3px 8px 0px rgba(0, 0, 0, 0.47);
@@ -97,23 +98,47 @@ $media-tablet: $media-md;
 }
 
 @mixin scrollbar {
+  scrollbar-color: rgba($logo-color-3, 0.68) rgba(255, 255, 255, 0.06);
+  scrollbar-width: thin;
+
   &::-webkit-scrollbar {
-    width: 8px;
+    height: 10px;
+    width: 10px;
   }
 
   &::-webkit-scrollbar-thumb {
-    background-color: $black-color;
-    border: 3px solid $black-color;
+    background: linear-gradient(
+      180deg,
+      rgba($logo-color-2, 0.82),
+      rgba($logo-color-4, 0.82)
+    );
+    border: 2px solid transparent;
+    border-radius: 999px;
+    background-clip: padding-box;
     cursor: pointer;
+    min-height: 30px;
+    transition: background 180ms ease, opacity 180ms ease;
+
+    &:hover {
+      background: linear-gradient(
+        180deg,
+        rgba($logo-color-2, 0.96),
+        rgba($logo-color-5, 0.96)
+      );
+    }
 
     &:active {
-      background-color: $grey-dark-color;
-      border: 3px solid $grey-dark-color;
+      background: linear-gradient(
+        180deg,
+        rgba($logo-color-3, 0.95),
+        rgba($logo-color-5, 0.95)
+      );
     }
   }
 
   &::-webkit-scrollbar-track {
-    background-color: $grey-dark-color;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 999px;
   }
 }
 
@@ -208,7 +233,7 @@ $media-tablet: $media-md;
     line-height: 16px;
   }
 
-  @media screen and (min-width: $media-tablet) {
+  @media screen and (min-width: $media-sm) {
     font-size: 18px;
     line-height: 16px;
   }
@@ -230,7 +255,7 @@ $media-tablet: $media-md;
     line-height: 14px;
   }
 
-  @media screen and (min-width: $media-tablet) {
+  @media screen and (min-width: $media-sm) {
     font-size: 16px;
     line-height: 16px;
   }

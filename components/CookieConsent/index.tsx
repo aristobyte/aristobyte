@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import NextLink from "next/link";
+import { SmartLink } from "@/components/ui";
 
 import {
   CookieConsentCategory,
@@ -150,7 +150,12 @@ export const CookieConsent = () => {
           onClick={switchToPanel}
           aria-label={t("cookies.actions.settings")}
         >
-          <Image src="/images/cookies.png" alt="" width={34} height={34} />
+          <Image
+            src="/images/icons/cookies.png"
+            alt=""
+            width={34}
+            height={34}
+          />
         </button>
       </div>
     );
@@ -164,7 +169,12 @@ export const CookieConsent = () => {
         <div className="cookie-consent__content">
           <h2 className="cookie-consent__title">
             <span className="cookie-consent__icon" aria-hidden="true">
-              <Image src="/images/cookies.png" alt="" width={26} height={26} />
+              <Image
+                src="/images/icons/cookies.png"
+                alt=""
+                width={26}
+                height={26}
+              />
             </span>
             <span>{t("cookies.banner.title")}</span>
           </h2>
@@ -180,19 +190,19 @@ export const CookieConsent = () => {
                   : "is-initial"
             }`}
           >
-            <NextLink
+            <SmartLink
               href="/compliance/cookie-policy"
               className="cookie-consent__link"
             >
               {t("cookies.banner.cookie-policy")}
-            </NextLink>
+            </SmartLink>
             <span>·</span>
-            <NextLink
+            <SmartLink
               href="/compliance/privacy-policy"
               className="cookie-consent__link"
             >
               {t("cookies.banner.privacy-policy")}
-            </NextLink>
+            </SmartLink>
           </p>
         </div>
 

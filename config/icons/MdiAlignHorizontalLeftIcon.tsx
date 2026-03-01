@@ -1,0 +1,15 @@
+import * as React from "react";
+import { type IconPropsType } from "@aristobyte-ui/utils";
+
+const BODY = `<path fill="currentColor" d="M4 22H2V2h2zM22 7H6v3h16zm-6 7H6v3h10z"/>`;
+
+export const MdiAlignHorizontalLeftIcon = ({ size = 24, color = "currentColor", colors }: IconPropsType) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    xmlns="http://www.w3.org/2000/svg"
+    color={colors?.[0] || color}
+    dangerouslySetInnerHTML={{ __html: BODY }}
+  />
+);

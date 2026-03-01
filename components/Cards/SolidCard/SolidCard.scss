@@ -1,0 +1,23 @@
+@use "../../../styles/settings" as *;
+
+.solid-card {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: $border-radius-standard;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px;
+
+  &__title {
+    color: $white-color;
+    font-family: $font-righteous;
+    font-size: 19px;
+    line-height: 1.3;
+  }
+
+  &__description {
+    @include description;
+    text-align: left;
+  }
+}

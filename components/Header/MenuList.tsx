@@ -1,11 +1,10 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
 import { usePathname } from "next/navigation";
 
-import { Icons } from "@aristobyte-ui/utils";
-import { MenuList, type HeaderMenuItem } from "@config";
+import { SmartLink } from "@/components";
+import { Icons, MenuList, type HeaderMenuItem } from "@config";
 import { useTranslate } from "@/context";
 
 type HeaderMenuListProps = {
@@ -42,9 +41,12 @@ export const MenuListType = ({
       if (!pathname) return false;
 
       if (item.type === "button") {
-        if (item.nextList === MenuList.APPS) return pathname.startsWith("/apps");
-        if (item.nextList === MenuList.COMMUNITY) return pathname.startsWith("/community");
-        if (item.nextList === MenuList.INSIGHTS) return pathname.startsWith("/insights");
+        if (item.nextList === MenuList.APPS)
+          return pathname.startsWith("/apps");
+        if (item.nextList === MenuList.COMMUNITY)
+          return pathname.startsWith("/community");
+        if (item.nextList === MenuList.INSIGHTS)
+          return pathname.startsWith("/insights");
         return false;
       }
 
@@ -108,18 +110,16 @@ export const MenuListType = ({
         if (item.type === "external-link" && item.href) {
           return (
             <li key={item.id}>
-              <a
+              <SmartLink
                 className={`header__link ${isCurrent ? "header__link--current" : ""}`}
                 href={item.href}
-                target="_blank"
-                rel="noreferrer"
                 onClick={onLinkClick}
               >
                 <span className="header__text">{label}</span>
                 <span className="header__arrow-icon">
                   <Icons.ArrowRight />
                 </span>
-              </a>
+              </SmartLink>
             </li>
           );
         }
@@ -127,7 +127,7 @@ export const MenuListType = ({
         if (item.href) {
           return (
             <li key={item.id}>
-              <NextLink
+              <SmartLink
                 className={`header__link ${isCurrent ? "header__link--current" : ""}`}
                 href={item.href}
                 onClick={onLinkClick}
@@ -137,7 +137,7 @@ export const MenuListType = ({
                 <span className="header__arrow-icon">
                   <Icons.ArrowRight />
                 </span>
-              </NextLink>
+              </SmartLink>
             </li>
           );
         }

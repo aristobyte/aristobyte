@@ -1,12 +1,10 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
 import { Link } from "react-scroll";
 
-import { Icons } from "@aristobyte-ui/utils";
-import { Gradient } from "@/components/Gradient";
-import { HEADER_SIZE, LinkType } from "@/config";
+import { SmartLink, Gradient } from "@/components";
+import { Icons, HEADER_SIZE, LinkType } from "@/config";
 import { useTranslate } from "@/context";
 
 import "./Hero.scss";
@@ -81,14 +79,14 @@ export const Hero = ({
                 className={`hero__item hero__item--${id} hero__animate hero__animate--links`}
               >
                 {type === LinkType.NEXT_LINK && (
-                  <NextLink
+                  <SmartLink
                     href={href}
                     target="_blank"
                     rel="noreferrer"
                     className="hero__link"
                   >
                     <span>{t(labelKey)}</span>
-                  </NextLink>
+                  </SmartLink>
                 )}
                 {type === LinkType.SCROLL_LINK && (
                   <Link offset={offset} to={href} className="hero__link">

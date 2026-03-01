@@ -68,15 +68,12 @@
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid rgba(255, 255, 255, 0.14);
     border-radius: 999px;
+    color: $white-color;
     display: flex;
     flex-shrink: 0;
     height: 34px;
     justify-content: center;
     width: 34px;
-
-    img {
-      filter: invert(1);
-    }
   }
 
   &__label {

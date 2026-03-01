@@ -1,51 +1,29 @@
 import * as React from "react";
 
-import { Hero, ProductDetails } from "@/components";
+import { Cards, Hero, Section } from "@/components";
+import { CardsAppearance, SectionNamespace, useConfig } from "@/config";
 
 export default function AristoBadgesPage() {
+  const { apps } = useConfig();
+  const details = apps.pages["aristo-badges"].details;
+
   return (
     <>
       <Hero
         withGradient
-        icons={[{ id: "AristoBadges", size: 280 }]}
+        icons={apps.heroIcons["aristo-badges"]}
         title="apps.products.pages.aristo-badges.hero.title"
         subtitle="apps.products.pages.aristo-badges.hero.subtitle"
         description="apps.products.pages.aristo-badges.hero.description"
       />
-      <ProductDetails
-        titleKey="apps.products.pages.aristo-badges.details.title"
-        descriptionKey="apps.products.pages.aristo-badges.details.description"
-        links={[
-          {
-            label: "apps.products.pages.aristo-badges.details.links.website",
-            href: "https://badges.aristobyte.com",
-          },
-          {
-            label: "apps.products.pages.aristo-badges.details.links.github",
-            href: "https://github.com/aristobyte-ui/aristo-badges",
-          },
-        ]}
-        features={[
-          {
-            titleKey:
-              "apps.products.pages.aristo-badges.details.features.readme-focused.title",
-            descriptionKey:
-              "apps.products.pages.aristo-badges.details.features.readme-focused.description",
-          },
-          {
-            titleKey:
-              "apps.products.pages.aristo-badges.details.features.svg-native.title",
-            descriptionKey:
-              "apps.products.pages.aristo-badges.details.features.svg-native.description",
-          },
-          {
-            titleKey:
-              "apps.products.pages.aristo-badges.details.features.composable.title",
-            descriptionKey:
-              "apps.products.pages.aristo-badges.details.features.composable.description",
-          },
-        ]}
-      />
+      <Section
+        namespace={SectionNamespace.ProductDetails}
+        title={{ text: details.titleKey }}
+        description={{ text: details.descriptionKey }}
+        links={details.links}
+      >
+        <Cards appearance={CardsAppearance.Solid} cards={details.features} />
+      </Section>
     </>
   );
 }

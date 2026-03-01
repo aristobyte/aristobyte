@@ -1,0 +1,49 @@
+@use "../../styles/settings" as *;
+
+.video {
+  @include regularShadow;
+  & {
+    background: rgba(15, 22, 36, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: $border-radius-standard;
+    height: 300px;
+    min-width: 500px;
+    overflow: hidden;
+    position: relative;
+  }
+
+  &__frame {
+    border: 0;
+    height: 100%;
+    inset: 0;
+    width: 100%;
+    position: absolute;
+  }
+
+  &--placeholder {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: rgba(255, 255, 255, 0.1);
+    height: auto;
+    min-width: 0;
+  }
+
+  &__image {
+    display: block;
+    height: auto;
+    object-fit: cover;
+    width: 100%;
+  }
+
+  &__badge {
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 999px;
+    bottom: 12px;
+    color: $white-color;
+    font-size: 12px;
+    font-weight: 700;
+    left: 12px;
+    padding: 6px 10px;
+    position: absolute;
+  }
+}

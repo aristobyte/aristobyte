@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
+import { SmartLink } from "@/components/ui";
 
 import { GoBackButton } from "./GoBackButton";
 
@@ -23,9 +23,9 @@ export const CookiePolicy = () => (
           &quot;we,&quot; &quot;us,&quot; and &quot;our&quot;) uses cookies and
           similar technologies to recognize you when you visit our website
           at&nbsp;
-          <NextLink className="compliance__link" href="/">
+          <SmartLink className="compliance__link" href="/">
             https://www.aristobyte.com
-          </NextLink>
+          </SmartLink>
           &nbsp;(&quot;Website&quot;). It explains what these technologies are
           and why we use them, as well as your rights to control our use of
           them.
@@ -103,68 +103,68 @@ export const CookiePolicy = () => (
         <ul className="compliance__list compliance__list--with-dots">
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://support.google.com/chrome/answer/95647#zippy=%2Callow-or-block-cookies"
                 target="_blank"
               >
                 Chrome
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://support.microsoft.com/en-us/topic/how-to-delete-cookie-files-in-internet-explorer-bca9446f-d873-78de-77ba-d42645fa52fc#:~:text=then%20press%20ENTER.-,On%20the%20General%20tab%2C%20click%20Delete%20under%20Browsing%20History%20in,Cookies%20dialog%20box%2C%20click%20Yes."
                 target="_blank"
               >
                 Internet Explorer
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://support.mozilla.org/en-US/kb/clear-cookies-and-site-data-firefox"
                 target="_blank"
               >
                 Firefox
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://support.apple.com/en-us/105082"
                 target="_blank"
               >
                 Safari
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://support.microsoft.com/en-us/windows/manage-cookies-in-microsoft-edge-view-allow-block-delete-and-use-168dab11-0753-043d-7c16-ede5947fc64d#:~:text=and%20login%20information.-,Open%20Edge%20browser%2C%20select%20Settings%20and%20more%20in%20the%20upper,delete%20cookies%20and%20site%20data."
                 target="_blank"
               >
                 Edge
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://blogs.opera.com/tips-and-tricks/2023/04/clean-browser-and-remove-trackers"
                 target="_blank"
               >
                 Opera
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
         </ul>
@@ -176,35 +176,35 @@ export const CookiePolicy = () => (
         <ul className="compliance__list compliance__list--with-dots">
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://youradchoices.com/about"
                 target="_blank"
               >
                 Digital Advertising Alliance
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://youradchoices.ca/"
                 target="_blank"
               >
                 Digital Advertising Alliance of Canada
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="https://youronlinechoices.eu/"
                 target="_blank"
               >
                 European Interactive Digital Advertising Alliance
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
         </ul>
@@ -240,21 +240,21 @@ export const CookiePolicy = () => (
           If you do not want Flash Cookies stored on your computer, you can
           adjust the settings of your Flash player to block Flash Cookies
           storage using the tools contained in the&nbsp;
-          <NextLink
+          <SmartLink
             className="compliance__link"
             href="https://www.google.com/url?q=http://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager07.html&amp;sa=D&amp;source=editors&amp;ust=1747708833153672&amp;usg=AOvVaw3J5gJHsc5gBTnFq99NMHV9"
             target="_blank"
           >
             Website Storage Settings Panel
-          </NextLink>
+          </SmartLink>
           . You can also control Flash Cookies by going to the
-          <NextLink
+          <SmartLink
             className="compliance__link"
             href="https://www.macromedia.com/support/documentation/en/flashplayer/help/settings_manager03.html"
             target="_blank"
           >
             Global Storage Settings Panel
-          </NextLink>
+          </SmartLink>
           &nbsp;and following the instructions (which may include instructions
           that explain, for example, how to delete existing Flash Cookies
           (referred to &quot;information&quot; on the Macromedia site), how to
@@ -313,33 +313,33 @@ export const CookiePolicy = () => (
           <li>
             <p className="compliance__par">
               Online Contact Form:&nbsp;
-              <NextLink className="compliance__link" href="/contact">
+              <SmartLink className="compliance__link" href="/contact">
                 https://aristobyte.com/contact
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
               Email:&nbsp;
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="mailto:info@aristobyte.com"
                 target="_blank"
               >
                 info@aristobyte.com
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
               Phone:&nbsp;
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="tel:+48-451-652-749"
                 target="_blank"
               >
                 (+48) 451 652 749
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
         </ul>

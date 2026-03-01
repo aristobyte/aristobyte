@@ -1,18 +1,17 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
+import { SmartLink } from "@/components/ui";
 
 import { useTranslate } from "@/context";
-import { CdnIcon, Section } from "@/components";
-import { SectionNamespace, Config } from "@/config";
+import { Config, Icons } from "@/config";
 
 import "./HomeServices.scss";
 
 const OUT_DURATION_MS = 220;
 const IN_DURATION_MS = 420;
 
-const panelBackgroundSrc = "/images/neon-background.png";
+const panelBackgroundSrc = "/images/background/neons.png";
 
 type AnimationPhase = "idle" | "out" | "in";
 
@@ -87,101 +86,88 @@ export const HomeServices = () => {
         : "home-services__anim home-services__anim--idle";
 
   return (
-    <Section
-      namespace={SectionNamespace.HomeServices}
-      title={{ text: "home.services.title" }}
-      description={{ text: "home.services.description" }}
-    >
-      <div className="home-services__layout">
-        {displayedService && (
-          <div className={`home-services__mobile-active ${animationClass}`}>
-            <h3 className="home-services__mobile-active-title">
-              {t(displayedService.titleKey)}
-            </h3>
-            <p className="home-services__mobile-active-description">
-              {t(displayedService.previewDescriptionKey)}
-            </p>
-          </div>
-        )}
+    <div className="home-services__layout">
+      <ul
+        className="home-services__list"
+        role="tablist"
+        aria-label={t("home.services.aria.list")}
+      >
+        {Config.home.services.cards.map(
+          ({ id, titleKey, mobileTitleKey, descriptionKey, iconName }) => {
+            const isActive = id === activeId;
+            const Icon = Icons[iconName as keyof typeof Icons];
 
-        <ul
-          className="home-services__list"
-          role="tablist"
-          aria-label={t("home.services.aria.list")}
-        >
-          {Config.home.services.cards.map(
-            ({ id, titleKey, descriptionKey, iconName }) => {
-              const isActive = id === activeId;
-
-              return (
-                <li key={id} className="home-services__item">
-                  <button
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-controls={`home-service-panel-${id}`}
-                    className={`home-services__tab${isActive ? " home-services__tab--active" : ""}`}
-                    onClick={() => handleTabClick(id)}
+            return (
+              <li key={id} className="home-services__item">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls={`home-service-panel-${id}`}
+                  className={`home-services__tab${isActive ? " home-services__tab--active" : ""}`}
+                  onClick={() => handleTabClick(id)}
+                >
+                  <span className="home-services__tab-icon" aria-hidden>
+                    {Icon ? Icon({ size: 18 }) : null}
+                  </span>
+                  <span className="home-services__tab-title">
+                    {t(titleKey)}
+                  </span>
+                  <span className="home-services__tab-title-mobile">
+                    {t(mobileTitleKey || titleKey)}
+                  </span>
+                  <span
+                    className={`home-services__tab-description${isActive ? " home-services__tab-description--active" : ""}`}
                   >
-                    <span className="home-services__tab-icon" aria-hidden>
-                      <CdnIcon name={iconName} size={18} />
-                    </span>
-                    <span className="home-services__tab-title">
-                      {t(titleKey)}
-                    </span>
-                    <span
-                      className={`home-services__tab-description${isActive ? " home-services__tab-description--active" : ""}`}
-                    >
-                      {t(descriptionKey)}
-                    </span>
-                  </button>
-                </li>
-              );
-            },
-          )}
-        </ul>
-
-        {displayedService && (
-          <aside
-            id={`home-service-panel-${displayedService.id}`}
-            className={`home-services__panel ${animationClass}`}
-            role="tabpanel"
-          >
-            <span className="home-services__panel-index">
-              {String(displayedIndex + 1).padStart(2, "0")}
-            </span>
-
-            <div className="home-services__panel-media">
-              <div className="home-services__panel-bg">
-                <img
-                  src={panelBackgroundSrc}
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-              <div className="home-services__panel-icon">
-                <img
-                  src={displayedService.image}
-                  alt={t(displayedService.titleKey)}
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
-            </div>
-
-            <h3 className="home-services__panel-title">
-              {t(displayedService.titleKey)}
-            </h3>
-            <p className="home-services__panel-description">
-              {t(displayedService.previewDescriptionKey)}
-            </p>
-            <NextLink href="/contact" className="home-services__panel-link">
-              <span>{t("home.cta.primary")}</span>
-            </NextLink>
-          </aside>
+                    {t(descriptionKey)}
+                  </span>
+                </button>
+              </li>
+            );
+          },
         )}
-      </div>
-    </Section>
+      </ul>
+
+      {displayedService && (
+        <aside
+          id={`home-service-panel-${displayedService.id}`}
+          className={`home-services__panel ${animationClass}`}
+          role="tabpanel"
+        >
+          <span className="home-services__panel-index">
+            {String(displayedIndex + 1).padStart(2, "0")}
+          </span>
+
+          <div className="home-services__panel-media">
+            <div className="home-services__panel-bg">
+              <img
+                src={panelBackgroundSrc}
+                alt=""
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="home-services__panel-icon">
+              <img
+                src={displayedService.image}
+                alt={t(displayedService.titleKey)}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+          </div>
+
+          <h3 className="home-services__panel-title">
+            {t(displayedService.titleKey)}
+          </h3>
+          <p className="home-services__panel-description">
+            {t(displayedService.previewDescriptionKey)}
+          </p>
+          <SmartLink href="/contact" className="home-services__panel-link">
+            <span>{t("home.cta.primary")}</span>
+          </SmartLink>
+        </aside>
+      )}
+    </div>
   );
 };

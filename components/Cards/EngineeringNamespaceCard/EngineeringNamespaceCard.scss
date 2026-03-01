@@ -1,0 +1,231 @@
+@use "../../../styles/settings" as *;
+
+@keyframes engineeringNamespaceCardIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes engineeringNamespaceItemIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.engineering-namespace-card {
+  @include regularShadow;
+  & {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    opacity: 0;
+    padding: 14px;
+    transform: translateY(10px);
+    animation: engineeringNamespaceCardIn 360ms ease forwards;
+    transition: border-color 220ms ease, transform 220ms ease;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-2px);
+  }
+
+  &__top {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+
+    h3 {
+      color: $white-color;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    &-link {
+      align-items: center;
+      color: $logo-color-2;
+      display: inline-flex;
+      font-size: 13px;
+      gap: 6px;
+      font-weight: 700;
+      transition: color 180ms ease, transform 180ms ease;
+
+      svg {
+        filter: grayscale(0.2);
+        transition: transform 180ms ease;
+      }
+
+      &:hover {
+        color: $white-color;
+        transform: translateX(1px);
+      }
+
+      &:hover svg {
+        transform: translateX(1px);
+      }
+    }
+  }
+
+  p {
+    color: $grey-dark-color;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  &__stats {
+    display: grid;
+    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    @media screen and (min-width: $media-md) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  &__stats-state {
+    animation: engineeringNamespaceItemIn 260ms ease forwards;
+    color: $grey-dark-color;
+    font-size: 12px;
+    font-weight: 600;
+    grid-column: 1 / -1;
+  }
+
+  &__stat {
+    align-items: flex-start;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    opacity: 0;
+    padding: 8px;
+    transform: translateY(8px);
+    animation: engineeringNamespaceItemIn 280ms ease forwards;
+    transition: border-color 180ms ease, background-color 180ms ease;
+
+    strong {
+      color: $white-color;
+      font-size: 14px;
+      line-height: 1.2;
+    }
+
+    em {
+      color: $grey-dark-color;
+      font-size: 10px;
+      font-style: normal;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+    }
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.05);
+      border-color: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.05);
+    }
+  }
+
+  &__stat:nth-child(1) {
+    animation-delay: 40ms;
+  }
+
+  &__stat:nth-child(2) {
+    animation-delay: 80ms;
+  }
+
+  &__stat:nth-child(3) {
+    animation-delay: 120ms;
+  }
+
+  &__stat:nth-child(4) {
+    animation-delay: 160ms;
+  }
+
+  &__stat:nth-child(5) {
+    animation-delay: 200ms;
+  }
+
+  &__stat:nth-child(6) {
+    animation-delay: 240ms;
+  }
+
+  &__stat:nth-child(7) {
+    animation-delay: 280ms;
+  }
+
+  &__stat:nth-child(8) {
+    animation-delay: 320ms;
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    .engineering-namespace-card__link {
+      align-items: center;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 999px;
+      color: $white-color;
+      display: inline-flex;
+      font-size: 12px;
+      font-weight: 600;
+      gap: 6px;
+      opacity: 0;
+      padding: 6px 10px;
+      transform: translateY(8px);
+      animation: engineeringNamespaceItemIn 280ms ease forwards;
+      transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        transform 180ms ease;
+
+      svg {
+        filter: brightness(0.95);
+        transition: transform 180ms ease;
+      }
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.24);
+        transform: translateY(-1px);
+      }
+
+      &:hover svg {
+        transform: scale(1.06);
+      }
+    }
+
+    .engineering-namespace-card__link:nth-child(1) {
+      animation-delay: 120ms;
+    }
+
+    .engineering-namespace-card__link:nth-child(2) {
+      animation-delay: 170ms;
+    }
+
+    .engineering-namespace-card__link:nth-child(3) {
+      animation-delay: 220ms;
+    }
+
+    .engineering-namespace-card__link:nth-child(4) {
+      animation-delay: 270ms;
+    }
+  }
+}

@@ -1,0 +1,65 @@
+@use "../../../styles/settings" as *;
+
+.top-accent-card {
+  @include regularShadow;
+  & {
+    background: $black-flat-color;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: $border-radius-standard;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 24px;
+    position: relative;
+    transition: all 200ms ease;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    transform: translateY(-4px);
+  }
+
+  &::before {
+    background: $logo-gradient;
+    content: "";
+    height: 2px;
+    left: 0;
+    opacity: 0.6;
+    position: absolute;
+    top: 0;
+    width: 100%;
+  }
+
+  &__title {
+    color: $white-color;
+    font-family: $font-righteous;
+    font-size: 20px;
+  }
+
+  &__description {
+    @include description;
+    text-align: left;
+  }
+
+  &__icon {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.06);
+    border-radius: 999px;
+    color: $white-color;
+    display: flex;
+    height: 42px;
+    justify-content: center;
+    width: 42px;
+  }
+
+  &--link {
+    align-items: center;
+    gap: 10px;
+    padding: 18px;
+    text-align: center;
+
+    .top-accent-card__description {
+      text-align: center;
+    }
+  }
+}

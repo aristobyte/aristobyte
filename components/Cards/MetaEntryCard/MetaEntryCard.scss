@@ -1,0 +1,108 @@
+@use "../../../styles/settings" as *;
+
+.meta-entry-card {
+  @include regularShadow;
+  & {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px;
+    transition: border-color 180ms ease, background-color 180ms ease;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.16);
+  }
+
+  &__meta {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+
+    time {
+      color: $grey-dark-color;
+      font-size: 12px;
+      font-weight: 600;
+    }
+  }
+
+  &__type {
+    align-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 999px;
+    color: $white-color;
+    display: inline-flex;
+    font-size: 11px;
+    font-weight: 700;
+    gap: 6px;
+    letter-spacing: 0.06em;
+    padding: 5px 10px;
+    text-transform: uppercase;
+
+    &--release {
+      border-color: rgba($logo-color-2, 0.5);
+      color: $logo-color-2;
+    }
+
+    &--decision {
+      border-color: rgba($logo-color-3, 0.5);
+      color: $logo-color-3;
+    }
+
+    &--migration {
+      border-color: rgba($logo-color-4, 0.5);
+      color: $logo-color-4;
+    }
+
+    &--architecture {
+      border-color: rgba(139, 176, 255, 0.55);
+      color: #8bb0ff;
+    }
+
+    &--tooling {
+      border-color: rgba(107, 218, 192, 0.55);
+      color: #6bdac0;
+    }
+
+    &--security {
+      border-color: rgba(208, 111, 255, 0.55);
+      color: #d06fff;
+    }
+  }
+
+  &__title {
+    color: $white-color;
+    font-size: 16px;
+    font-weight: 700;
+  }
+
+  &__description {
+    color: $grey-dark-color;
+    font-size: 14px;
+    line-height: 1.5;
+    text-align: left;
+  }
+
+  &__footer {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+
+    span {
+      color: $grey-dark-color;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    a {
+      color: $logo-color-2;
+      font-size: 12px;
+      font-weight: 700;
+    }
+  }
+}

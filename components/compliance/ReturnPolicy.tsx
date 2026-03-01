@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
+import { SmartLink } from "@/components/ui";
 
 import { GoBackButton } from "./GoBackButton";
 
@@ -31,33 +31,33 @@ export const ReturnPolicy = () => (
           <li>
             <p className="compliance__par">
               Online Contact Form:&nbsp;
-              <NextLink className="compliance__link" href="/contact">
+              <SmartLink className="compliance__link" href="/contact">
                 https://aristobyte.com/contact
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
               Email:&nbsp;
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="mailto:info@aristobyte.com"
                 target="_blank"
               >
                 info@aristobyte.com
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
           <li>
             <p className="compliance__par">
               Phone:&nbsp;
-              <NextLink
+              <SmartLink
                 className="compliance__link"
                 href="tel:+48-451-652-749"
                 target="_blank"
               >
                 (+48) 451 652 749
-              </NextLink>
+              </SmartLink>
             </p>
           </li>
         </ul>

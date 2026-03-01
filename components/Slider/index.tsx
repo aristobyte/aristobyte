@@ -1,7 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { Icons } from "@aristobyte-ui/utils";
+
+import { Icons } from "@/config";
+import { useTranslate } from "@context";
 
 import "./Slider.scss";
 
@@ -11,6 +13,7 @@ type SliderResponsiveType = {
   slidesToScroll?: number;
   gap?: number;
   peek?: number;
+  showDots?: boolean;
 };
 
 type SliderResolvedConfigType = {
@@ -18,6 +21,7 @@ type SliderResolvedConfigType = {
   slidesToScroll: number;
   gap: number;
   peek: number;
+  showDots: boolean;
 };
 
 type SliderPropsType = {
@@ -40,8 +44,8 @@ type SliderPropsType = {
   autoplayInterval?: number;
   pauseOnHover?: boolean;
   transitionMs?: number;
-  itemLabel?: string;
-  labels?: {
+  labelKeys?: {
+    item?: string;
     previous?: string;
     next?: string;
     goTo?: string;
@@ -84,9 +88,9 @@ export const Slider = ({
   autoplayInterval = 5200,
   pauseOnHover = true,
   transitionMs = DEFAULT_TRANSITION_MS,
-  itemLabel = "",
-  labels,
+  labelKeys = {},
 }: SliderPropsType) => {
+  const { t } = useTranslate();
   const viewportRef = React.useRef<HTMLDivElement | null>(null);
   const [viewportWidth, setViewportWidth] = React.useState(0);
   const [windowWidth, setWindowWidth] = React.useState(0);
@@ -108,18 +112,14 @@ export const Slider = ({
     const ordered = [...(responsive ?? [])].sort(
       (a, b) => a.minWidth - b.minWidth,
     );
-    const currentWidth =
-      windowWidth > 0
-        ? windowWidth
-        : typeof window !== "undefined"
-          ? window.innerWidth
-          : 0;
+    const currentWidth = windowWidth;
 
     let resolved: SliderResolvedConfigType = {
       slidesToShow,
       slidesToScroll,
       gap,
       peek,
+      showDots,
     };
 
     if (currentWidth > 0) {
@@ -130,6 +130,7 @@ export const Slider = ({
             slidesToScroll: item.slidesToScroll ?? resolved.slidesToScroll,
             gap: item.gap ?? resolved.gap,
             peek: item.peek ?? resolved.peek,
+            showDots: item.showDots ?? resolved.showDots,
           };
         }
       });
@@ -140,6 +141,7 @@ export const Slider = ({
       slidesToScroll: Math.max(1, resolved.slidesToScroll),
       gap: Math.max(0, resolved.gap),
       peek: allowPartial ? Math.max(0, resolved.peek) : 0,
+      showDots: resolved.showDots,
     };
   }, [
     allowPartial,
@@ -148,6 +150,7 @@ export const Slider = ({
     slidesToScroll,
     gap,
     peek,
+    showDots,
     windowWidth,
   ]);
 
@@ -426,26 +429,6 @@ export const Slider = ({
         </div>
       </div>
 
-      {showDots && pageCount > 1 && (
-        <div className="slider__dots" role="tablist">
-          {Array.from({ length: pageCount }, (_, index) => {
-            const dotActive = index === activePageIndex;
-
-            return (
-              <button
-                key={`${index}-dot`}
-                type="button"
-                role="tab"
-                className="slider__dot"
-                data-active={dotActive}
-                aria-label={`${labels?.goTo ?? ""} ${itemLabel} ${index + 1}`.trim()}
-                onClick={() => onDotClick(index)}
-              />
-            );
-          })}
-        </div>
-      )}
-
       {showArrows && (
         <div className="slider__top">
           <button
@@ -453,7 +436,7 @@ export const Slider = ({
             type="button"
             onClick={previous}
             disabled={hideControls || (!infinite && isAtStart)}
-            aria-label={`${labels?.previous ?? ""} ${itemLabel}`.trim()}
+            aria-label={`${t(labelKeys?.previous ?? "")} ${t(labelKeys?.item ?? "")}`.trim()}
           >
             <Icons.ArrowLeft size={18} />
           </button>
@@ -465,10 +448,30 @@ export const Slider = ({
             type="button"
             onClick={next}
             disabled={hideControls || (!infinite && isAtEnd)}
-            aria-label={`${labels?.next ?? ""} ${itemLabel}`.trim()}
+            aria-label={`${t(labelKeys?.next ?? "")} ${t(labelKeys?.item ?? "")}`.trim()}
           >
             <Icons.ArrowRight size={18} />
           </button>
+        </div>
+      )}
+
+      {config.showDots && pageCount > 1 && (
+        <div className="slider__dots" role="tablist">
+          {Array.from({ length: pageCount }, (_, index) => {
+            const dotActive = index === activePageIndex;
+
+            return (
+              <button
+                key={`${index}-dot`}
+                type="button"
+                role="tab"
+                className="slider__dot"
+                data-active={dotActive}
+                aria-label={`${t(labelKeys?.goTo ?? "")} ${t(labelKeys?.item ?? "")} ${index + 1}`.trim()}
+                onClick={() => onDotClick(index)}
+              />
+            );
+          })}
         </div>
       )}
     </section>

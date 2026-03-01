@@ -1,0 +1,92 @@
+@use "../../../styles/settings" as *;
+
+.pill-badge-card {
+  @include regularShadow;
+  & {
+    background:
+      radial-gradient(
+        120% 140% at 0% 100%,
+        rgba($logo-color-3, 0.14) 0%,
+        transparent 55%
+      ),
+      radial-gradient(
+        100% 100% at 100% 0%,
+        rgba($logo-color-5, 0.12) 0%,
+        transparent 50%
+      ),
+      #0b111a;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 320px;
+    padding: 22px;
+    position: relative;
+    text-align: center;
+    transition:
+      border-color 200ms ease,
+      transform 200ms ease,
+      box-shadow 200ms ease;
+    width: 100%;
+  }
+
+  &--link:hover {
+    border-color: rgba($logo-color-3, 0.62);
+    box-shadow: 0 20px 45px rgba(7, 10, 18, 0.55);
+    transform: translateY(-4px);
+  }
+
+  &__badge {
+    align-self: flex-end;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    color: $grey-dark-color;
+    display: inline-flex;
+    font-family: $font-work-sans;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1;
+    padding: 8px 14px;
+  }
+
+  &__icon {
+    align-items: center;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 18px;
+    display: inline-flex;
+    height: 68px;
+    justify-content: center;
+    margin: 10px auto 4px;
+    width: 68px;
+
+    img {
+      filter: none;
+    }
+  }
+
+  &__title {
+    color: $white-color;
+    font-family: $font-righteous;
+    font-size: clamp(27px, 2.2vw, 36px);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+
+  &__owner {
+    color: $grey-dark-color;
+    font-family: $font-work-sans;
+    font-size: 17px;
+    margin-top: -4px;
+  }
+
+  &__description {
+    color: rgba(255, 255, 255, 0.74);
+    font-family: $font-work-sans;
+    font-size: clamp(17px, 1.45vw, 24px);
+    line-height: 1.45;
+    margin: 4px auto 0;
+    max-width: 95%;
+    text-wrap: pretty;
+  }
+}

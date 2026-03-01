@@ -7,7 +7,16 @@ type SmartLinkProps = {
   href: string;
   className?: string;
   children: React.ReactNode;
-  forceExternal?: boolean;
+  onClick?: React.MouseEventHandler<HTMLAnchorElement>;
+  style?: React.CSSProperties;
+  target?: React.HTMLAttributeAnchorTarget;
+  rel?: string;
+  id?: string;
+  title?: string;
+  role?: string;
+  tabIndex?: number;
+  "aria-label"?: string;
+  "aria-current"?: React.AriaAttributes["aria-current"];
 };
 
 const isExternalHref = (href: string) =>
@@ -20,22 +29,63 @@ export const SmartLink = ({
   href,
   className,
   children,
-  forceExternal,
+  onClick,
+  style,
+  target,
+  rel,
+  id,
+  title,
+  role,
+  tabIndex,
+  "aria-label": ariaLabel,
+  "aria-current": ariaCurrent,
 }: SmartLinkProps) => {
-  const isExternal = forceExternal ?? isExternalHref(href);
+  const isExternal = isExternalHref(href);
+  const resolvedTarget = isExternal
+    ? (target ?? "_blank")
+    : (target ?? "_self");
+  const resolvedRel =
+    isExternal && resolvedTarget === "_blank"
+      ? (rel ?? "noopener noreferrer")
+      : rel;
 
   if (isExternal) {
     return (
-      <a className={className} href={href} target="_blank" rel="noreferrer">
+      <a
+        className={className}
+        href={href}
+        target={resolvedTarget}
+        rel={resolvedRel}
+        onClick={onClick}
+        style={style}
+        id={id}
+        title={title}
+        role={role}
+        tabIndex={tabIndex}
+        aria-label={ariaLabel}
+        aria-current={ariaCurrent}
+      >
         {children}
       </a>
     );
   }
 
   return (
-    <NextLink className={className} href={href}>
+    <NextLink
+      className={className}
+      href={href}
+      target={resolvedTarget}
+      rel={resolvedRel}
+      onClick={onClick}
+      style={style}
+      id={id}
+      title={title}
+      role={role}
+      tabIndex={tabIndex}
+      aria-label={ariaLabel}
+      aria-current={ariaCurrent}
+    >
       {children}
     </NextLink>
   );
 };
-

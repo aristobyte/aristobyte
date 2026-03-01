@@ -1,4 +1,7 @@
 export const EN_GB = {
+  modal: {
+    close: "Close modal",
+  },
   header: {
     brand: "AristoByte",
     logo: { id: "logo", href: "/" },
@@ -14,6 +17,7 @@ export const EN_GB = {
       "aristobyte-ui": "AristoByte UI",
       "aristobyte-ui-cli": "AristoByte UI CLI",
       "aristo-badges": "AristoBadges",
+      "aristo-theme": "AristoTheme",
       "aristo-repo": "AristoRepo",
       community: "Community",
       "community-overview": "Overview",
@@ -103,6 +107,7 @@ export const EN_GB = {
       cards: {
         "product-strategy": {
           title: "Product Strategy",
+          mobileTitle: "Product",
           description:
             "Discovery, research, and roadmaps that clarify what to build and why.",
           previewDescription:
@@ -110,6 +115,7 @@ export const EN_GB = {
         },
         "ui-ux": {
           title: "UX & UI Design",
+          mobileTitle: "Designs",
           description:
             "Modern, accessible interfaces designed for clarity, conversion, and speed.",
           previewDescription:
@@ -117,6 +123,7 @@ export const EN_GB = {
         },
         "web-platforms": {
           title: "Web Platforms",
+          mobileTitle: "Web",
           description:
             "High-performance web apps with scalable architecture and great DX.",
           previewDescription:
@@ -124,6 +131,7 @@ export const EN_GB = {
         },
         "mobile-experiences": {
           title: "Mobile Experiences",
+          mobileTitle: "Mobile",
           description:
             "Cross-platform mobile apps that feel native and stay fast at scale.",
           previewDescription:
@@ -131,6 +139,7 @@ export const EN_GB = {
         },
         "ai-automation": {
           title: "AI & Automation",
+          mobileTitle: "AI",
           description:
             "Intelligent workflows, copilots, and internal automation for real teams.",
           previewDescription:
@@ -138,6 +147,7 @@ export const EN_GB = {
         },
         "devops-growth": {
           title: "DevOps & Growth",
+          mobileTitle: "DevOps",
           description:
             "CI/CD, monitoring, and optimization that keep products reliable.",
           previewDescription:
@@ -170,15 +180,6 @@ export const EN_GB = {
           description:
             "Shipping, monitoring, and growth-focused improvements after release.",
         },
-      },
-    },
-    toolkit: {
-      title: "AristoByte UI Toolkit",
-      description:
-        "A modern UI system, CLI, and registry that help teams build fast with consistent design language.",
-      links: {
-        docs: "Explore docs",
-        releases: "View releases",
       },
     },
     stack: {
@@ -375,10 +376,12 @@ export const EN_GB = {
         npm: "NPM",
       },
       terminal: {
-        title: "bash",
-        hint: "Scroll to explore",
-        "error-title": "ERROR",
-        "error-description": "failed to load cli.ansi",
+        "aristobyte-ui-cli": {
+          title: "bash",
+          hint: "Scroll to explore",
+          "error-title": "ERROR",
+          "error-description": "failed to load aristobyte-ui-cli.ansi",
+        },
       },
     },
     idee: {
@@ -410,6 +413,22 @@ export const EN_GB = {
       description:
         "Each product focuses on a practical engineering bottleneck and is designed to integrate with the rest of the AristoByte stack.",
       cardAction: "Open product",
+      author: {
+        team: "by AristoByte Team",
+      },
+      categories: {
+        aria: "Product categories",
+        all: "All",
+        web: "Web",
+        mobile: "Mobile",
+        packages: "Packages",
+        cli: "CLI",
+        "vs-code": "VS Code",
+        "empty-title": "No Products In This Category",
+        "empty-description":
+          "No products are available in this category yet. Please check back later.",
+        empty: "No products available in this category yet.",
+      },
       status: {
         live: "Live",
         beta: "Beta",
@@ -431,6 +450,11 @@ export const EN_GB = {
           description:
             "Minimal SVG badges for README dashboards and repository documentation.",
         },
+        "aristo-theme": {
+          title: "AristoTheme",
+          description:
+            "A production-ready VS Code theme system built for readability, minimalism, and long developer sessions.",
+        },
         "aristo-repo": {
           title: "AristoRepo",
           description:
@@ -438,6 +462,36 @@ export const EN_GB = {
         },
       },
       pages: {
+        "aristobyte-ui": {
+          details: {
+            title: "AristoByte UI",
+            description:
+              "Production-ready React UI system designed for scalable product interfaces, consistent experience, and fast delivery.",
+            links: {
+              docs: "Documentation",
+              github: "Source Code",
+              npm: "NPM Packages",
+              discussions: "Discussions",
+            },
+            features: {
+              "system-scale": {
+                title: "System At Scale",
+                description:
+                  "Reusable primitives and patterns that keep large product surfaces visually consistent and maintainable.",
+              },
+              "tokens-themed": {
+                title: "Token & Theme Driven",
+                description:
+                  "Design-token based styling with predictable theming so teams can evolve branding without rewriting components.",
+              },
+              "tooling-ready": {
+                title: "Tooling Integrated",
+                description:
+                  "Built to work with CLI workflows, docs, and package distribution for frictionless adoption across repositories.",
+              },
+            },
+          },
+        },
         "aristobyte-ui-cli": {
           hero: {
             title: "AristoByte UI CLI",
@@ -454,6 +508,10 @@ export const EN_GB = {
               "gh-package-cli": "GH Package CLI",
               "source-code": "Source Code",
               npm: "NPM",
+              "github-org": "GitHub Org",
+              discussions: "Discussions",
+              releases: "Releases",
+              "open-collective": "Open Collective",
             },
             features: {
               "scaffold-fast": {
@@ -488,6 +546,10 @@ export const EN_GB = {
             links: {
               website: "Website",
               github: "GitHub",
+              issues: "Issues",
+              releases: "Releases",
+              npm: "NPM Search",
+              discussions: "Discussions",
             },
             features: {
               "readme-focused": {
@@ -522,6 +584,10 @@ export const EN_GB = {
             links: {
               "github-repo": "GitHub Repo",
               "aristobyte-github-org": "AristoByte GitHub Org",
+              issues: "Issues",
+              releases: "Releases",
+              discussions: "Discussions",
+              project: "Project Board",
             },
             features: {
               "repository-pulse": {
@@ -538,6 +604,45 @@ export const EN_GB = {
                 title: "Execution Visibility",
                 description:
                   "Surface operational context in one place for both engineering and product stakeholders.",
+              },
+            },
+          },
+        },
+        "aristo-theme": {
+          hero: {
+            title: "AristoTheme",
+            subtitle: "Production-ready VS Code theme system",
+            description:
+              "Built for readability, minimalism, and long developer sessions, designed by AristoByte.",
+          },
+          details: {
+            title: "AristoTheme",
+            description:
+              "A VS Code theming system focused on visual balance, contrast, and consistent syntax hierarchy for extended coding sessions.",
+            links: {
+              website: "Website",
+              vsce: "VS Code Marketplace",
+              ovsx: "Open VSX",
+              github: "GitHub",
+              issues: "Issues",
+              releases: "Releases",
+              "marketplace-publisher": "Marketplace Publisher",
+            },
+            features: {
+              readability: {
+                title: "Readability First",
+                description:
+                  "Carefully tuned contrast and token emphasis that reduce visual noise and improve scanning speed.",
+              },
+              minimalism: {
+                title: "Minimal Surface",
+                description:
+                  "A restrained palette and clear hierarchy to keep attention on code, not decoration.",
+              },
+              "long-sessions": {
+                title: "Long Session Comfort",
+                description:
+                  "Balanced colors and intensity designed for sustained coding sessions with less eye fatigue.",
               },
             },
           },
@@ -575,7 +680,7 @@ export const EN_GB = {
       title: "Designed with Aristobot",
       description:
         "Our mascot helps us tell the product story and bring delightful moments to every UI.",
-      button: "Check GitHub App",
+      button: "GitHub App",
     },
   },
   community: {
@@ -866,37 +971,57 @@ export const EN_GB = {
         description:
           "Release updates, architecture decisions, and migration checkpoints across AristoByte package namespaces.",
       },
-      highlights: {
-        namespaces: "Active NPM Namespaces",
-        "release-title": "Release",
-        "release-description":
-          "Notes focus on shipping outcomes and package changes",
-        "policy-title": "Policy",
-        "policy-description":
-          "Migrations include impact summary and clear transition path",
+      sections: {
+        namespaces: {
+          title: "GitHub Organisations",
+          description:
+            "Current github organisations with direct links to registries and distribution channels.",
+        },
       },
       actions: {
         open: "Open",
         source: "Source",
       },
+      "message-box": {
+        "empty-title": "No Products In This Category",
+        "empty-description":
+          "No products are available in this category yet. Please check back later.",
+      },
       filters: {
+        aria: "Engineering notes filters",
         all: "All",
         release: "Releases",
         decision: "Decisions",
         migration: "Migrations",
+        architecture: "Architecture",
+        tooling: "Tooling",
+        security: "Security",
       },
       "namespace-labels": {
         aristobyte: "@aristobyte",
         "aristobyte-ui": "@aristobyte-ui",
       },
       namespaces: {
+        stats: {
+          repos: "Public Repos",
+          people: "Followers",
+          following: "Following",
+          "public-gists": "Public Gists",
+          location: "Location",
+          created: "Created",
+          updated: "Updated",
+          type: "Type",
+          loading: "Loading live stats...",
+          unavailable: "Stats unavailable",
+        },
         "aristobyte-ui": {
           title: "@aristobyte-ui",
           description:
             "UI system packages: components, CLI tooling, and shared utilities for design-consistent product development.",
           links: {
+            website: "Webiste",
+            "github-org": "GitHub Org",
             "npm-org": "NPM Org",
-            "cli-package": "CLI Package",
             "github-packages": "GitHub Packages",
           },
         },
@@ -905,8 +1030,9 @@ export const EN_GB = {
           description:
             "Core ecosystem namespace for foundational packages and shared engineering modules used across AristoByte products.",
           links: {
-            "namespace-search": "Namespace Search",
-            "team-profile": "Team Profile",
+            "github-org": "GitHub Org",
+            "npm-org": "NPM Org",
+            "github-packages": "GitHub Packages",
           },
         },
       },
@@ -931,9 +1057,88 @@ export const EN_GB = {
           description:
             "Aligned package naming and discovery pages for clearer separation between @aristobyte and @aristobyte-ui scopes.",
         },
+        "note-5": {
+          title: "Section architecture unified around generic primitives",
+          description:
+            "Moved page composition to route-level Section wrappers and standardized Cards/Tabs composition across insights and apps pages.",
+        },
+        "note-6": {
+          title: "Config-driven card rendering expanded",
+          description:
+            "Added reusable card appearances and normalized data mapping so new sections can ship without copy/pasted UI logic.",
+        },
+        "note-7": {
+          title: "Newsletter flow hardened with stricter consent handling",
+          description:
+            "Tightened validation paths and improved failure messaging for subscribe and unsubscribe scenarios in production.",
+        },
+        "note-8": {
+          title: "Cross-org structure aligned for future package growth",
+          description:
+            "Prepared @aristobyte and @aristobyte-ui structures for cleaner separation of product apps, tooling modules, and documentation.",
+        },
+        "note-9": {
+          title: "CLI release pipeline now validates package metadata",
+          description:
+            "Added publish-time checks to prevent incomplete metadata and improve package page quality on NPM.",
+        },
+        "note-10": {
+          title: "UI package changelog workflow tightened",
+          description:
+            "Release notes now follow a stricter schema to make breaking changes and migrations easier to scan.",
+        },
+        "note-11": {
+          title: "Routing standards documented for page-level sections",
+          description:
+            "Decided on a route-first composition rule to reduce wrapper duplication in feature sections.",
+        },
+        "note-12": {
+          title: "Cards API frozen for current design-system iteration",
+          description:
+            "Locked card shape contracts to keep styling work stable while new appearances are added incrementally.",
+        },
+        "note-13": {
+          title: "Legacy component imports migrated to barrel exports",
+          description:
+            "Moved remaining direct imports to shared entry points to simplify future module moves and aliasing.",
+        },
+        "note-14": {
+          title: "Insights route labels migrated to translation-first keys",
+          description:
+            "Finished migration away from inline labels in route-level components to avoid runtime translation mismatches.",
+        },
+        "note-15": {
+          title: "Section namespace strategy refined for styling isolation",
+          description:
+            "Adjusted namespace usage so section-level variants remain isolated without leaking layout styles across pages.",
+        },
+        "note-16": {
+          title: "Terminal component now owns context-to-source resolution",
+          description:
+            "Consolidated terminal file resolution logic inside the component to remove consumer-specific wiring.",
+        },
+        "note-17": {
+          title: "Tabs interaction model unified across apps and insights",
+          description:
+            "Aligned focus, active-state, and content switching rules so all tabbed blocks behave consistently.",
+        },
+        "note-18": {
+          title: "Newsletter API error handling expanded for edge cases",
+          description:
+            "Added stricter response checks for duplicate and malformed requests to avoid ambiguous client states.",
+        },
+        "note-19": {
+          title: "Unsubscribe token verification hardened",
+          description:
+            "Improved token validation path and failure fallback to reduce risk of invalid unsubscribe attempts.",
+        },
+        "note-20": {
+          title: "GitHub organisation cards now expose extended live metrics",
+          description:
+            "Expanded org-level engineering telemetry with additional repository indicators for quicker ecosystem monitoring.",
+        },
       },
       "deep-dives": {
-        title: "Tooling Deep Dives",
         items: {
           d1: {
             title: "CLI flow patterns",
@@ -1020,6 +1225,11 @@ export const EN_GB = {
       },
     },
     newsletter: {
+      section: {
+        title: "Newsletter & Product Updates",
+        description:
+          "Subscribe for release notes, major posts, and practical updates from the AristoByte ecosystem.",
+      },
       hero: {
         title: "Newsletter & Product Updates",
         subtitle: "Get Release Notes in Your Inbox",
@@ -1050,7 +1260,7 @@ export const EN_GB = {
     },
     "case-studies": {
       hero: {
-        title: "Case Study Snapshots",
+        title: "Case Studies",
         subtitle: "Problem, Approach, Outcome",
         description:
           "Compact case snapshots with clear outcomes and visible ownership.",
@@ -1058,12 +1268,590 @@ export const EN_GB = {
       section: {
         title: "Case Study Snapshots",
       },
+      filters: {
+        aria: "Case studies categories",
+        all: "All",
+        design: "Design",
+        engineering: "Engineering",
+        product: "Product",
+        operations: "Operations",
+      },
       labels: {
         problem: "Problem",
         approach: "Approach",
         outcome: "Outcome",
+        challenge: "Challenge",
+        strategy: "Strategy",
+        execution: "Execution",
+        profile: "Profile",
+        role: "Role",
+        focus: "Focus",
+        impact: "Impact",
+        validation: "Validation",
         snapshot: "Snapshot",
         internal: "AristoByte Internal",
+      },
+      content: {
+        "snapshot-1": {
+          title: "Design Token Rollout",
+          tag: "Design System",
+          metric: "Theme drift -34%",
+          cards: {
+            "1": {
+              text: "Baseline audit surfaced recurring friction around design token rollout.",
+            },
+            "2": {
+              text: "We aligned implementation milestones, owners, and acceptance rules.",
+            },
+            "3": {
+              text: "Outcome: delivery became more predictable and quality regressions decreased.",
+            },
+          },
+        },
+        "snapshot-2": {
+          title: "Onboarding Starter Templates",
+          tag: "Engineering",
+          metric: "First commit time -38%",
+          cards: {
+            "1": {
+              text: "Initial review identified repeated bottlenecks in onboarding starter templates.",
+            },
+            "2": {
+              text: "A focused delivery plan was introduced with measurable checkpoints.",
+            },
+            "3": {
+              text: "Outcome: teams iterated faster with clearer decision boundaries.",
+            },
+          },
+        },
+        "snapshot-3": {
+          title: "Navigation Surface Cleanup",
+          tag: "Product",
+          metric: "Task success +26%",
+          cards: {
+            "1": {
+              text: "Discovery work highlighted instability across navigation surface cleanup.",
+            },
+            "2": {
+              text: "Execution strategy was scoped to reduce risk while preserving momentum.",
+            },
+            "3": {
+              text: "Outcome: the flow stabilized and implementation overhead dropped.",
+            },
+          },
+        },
+        "snapshot-4": {
+          title: "Release Gate Automation",
+          tag: "Operations",
+          metric: "Rollback events -31%",
+          cards: {
+            "1": {
+              text: "Field feedback exposed inconsistent behavior in release gate automation.",
+            },
+            "2": {
+              text: "Workstreams were reorganized to improve traceability and ownership.",
+            },
+            "3": {
+              text: "Outcome: consistency improved while keeping the rollout maintainable.",
+            },
+          },
+        },
+        "snapshot-5": {
+          title: "CLI Command Discoverability",
+          tag: "Engineering",
+          metric: "Help usage +44%",
+          cards: {
+            "1": {
+              text: "Cross-team analysis flagged avoidable complexity in cli command discoverability.",
+            },
+            "2": {
+              text: "A shared implementation path was established across involved teams.",
+            },
+            "3": {
+              text: "Outcome: operational confidence increased across subsequent releases.",
+            },
+          },
+        },
+        "snapshot-6": {
+          title: "Docs Entry-Point Reframe",
+          tag: "Engineering",
+          metric: "Guide completion +29%",
+          cards: {
+            "1": {
+              text: "Baseline audit surfaced recurring friction around docs entry-point reframe.",
+            },
+            "2": {
+              text: "We aligned implementation milestones, owners, and acceptance rules.",
+            },
+            "3": {
+              text: "Outcome: delivery became more predictable and quality regressions decreased.",
+            },
+          },
+        },
+        "snapshot-7": {
+          title: "Local Build Latency Trim",
+          tag: "Engineering",
+          metric: "Rebuild time -24%",
+          cards: {
+            "1": {
+              text: "Initial review identified repeated bottlenecks in local build latency trim.",
+            },
+            "2": {
+              text: "A focused delivery plan was introduced with measurable checkpoints.",
+            },
+            "3": {
+              text: "Outcome: teams iterated faster with clearer decision boundaries.",
+            },
+          },
+        },
+        "snapshot-8": {
+          title: "Test Ownership Model",
+          tag: "Operations",
+          metric: "Flaky tests -27%",
+          cards: {
+            "1": {
+              text: "Discovery work highlighted instability across test ownership model.",
+            },
+            "2": {
+              text: "Execution strategy was scoped to reduce risk while preserving momentum.",
+            },
+            "3": {
+              text: "Outcome: the flow stabilized and implementation overhead dropped.",
+            },
+          },
+        },
+        "snapshot-9": {
+          title: "Component Contract Matrix",
+          tag: "Design System",
+          metric: "UI regressions -19%",
+          cards: {
+            "1": {
+              text: "Field feedback exposed inconsistent behavior in component contract matrix.",
+            },
+            "2": {
+              text: "Workstreams were reorganized to improve traceability and ownership.",
+            },
+            "3": {
+              text: "Outcome: consistency improved while keeping the rollout maintainable.",
+            },
+          },
+        },
+        "snapshot-10": {
+          title: "Typography Scale Harmonization",
+          tag: "Design System",
+          metric: "Visual inconsistencies -21%",
+          cards: {
+            "1": {
+              text: "Cross-team analysis flagged avoidable complexity in typography scale harmonization.",
+            },
+            "2": {
+              text: "A shared implementation path was established across involved teams.",
+            },
+            "3": {
+              text: "Outcome: operational confidence increased across subsequent releases.",
+            },
+          },
+        },
+        "snapshot-11": {
+          title: "Semantic Token Namespacing",
+          tag: "Design System",
+          metric: "Naming collisions -42%",
+          cards: {
+            "1": {
+              text: "Baseline audit surfaced recurring friction around semantic token namespacing.",
+            },
+            "2": {
+              text: "We aligned implementation milestones, owners, and acceptance rules.",
+            },
+            "3": {
+              text: "Outcome: delivery became more predictable and quality regressions decreased.",
+            },
+          },
+        },
+        "snapshot-12": {
+          title: "Responsive Rule Consolidation",
+          tag: "Design System",
+          metric: "Layout defects -25%",
+          cards: {
+            "1": {
+              text: "Initial review identified repeated bottlenecks in responsive rule consolidation.",
+            },
+            "2": {
+              text: "A focused delivery plan was introduced with measurable checkpoints.",
+            },
+            "3": {
+              text: "Outcome: teams iterated faster with clearer decision boundaries.",
+            },
+          },
+        },
+        "snapshot-13": {
+          title: "Web Surface Consistency",
+          tag: "Design System",
+          metric: "Cross-page parity +23%",
+          cards: {
+            "1": {
+              text: "Discovery work highlighted instability across web surface consistency.",
+            },
+            "2": {
+              text: "Execution strategy was scoped to reduce risk while preserving momentum.",
+            },
+            "3": {
+              text: "Outcome: the flow stabilized and implementation overhead dropped.",
+            },
+          },
+        },
+        "snapshot-14": {
+          title: "Accessibility Checklist Ops",
+          tag: "Design System",
+          metric: "Audit fixes +33%",
+          cards: {
+            "1": {
+              text: "Field feedback exposed inconsistent behavior in accessibility checklist ops.",
+            },
+            "2": {
+              text: "Workstreams were reorganized to improve traceability and ownership.",
+            },
+            "3": {
+              text: "Outcome: consistency improved while keeping the rollout maintainable.",
+            },
+          },
+        },
+        "snapshot-15": {
+          title: "Information Route Simplification",
+          tag: "Product",
+          metric: "Path confusion -28%",
+          cards: {
+            "1": {
+              text: "Cross-team analysis flagged avoidable complexity in information route simplification.",
+            },
+            "2": {
+              text: "A shared implementation path was established across involved teams.",
+            },
+            "3": {
+              text: "Outcome: operational confidence increased across subsequent releases.",
+            },
+          },
+        },
+        "snapshot-16": {
+          title: "IA Node Pruning",
+          tag: "Product",
+          metric: "Click depth -17%",
+          cards: {
+            "1": {
+              text: "Baseline audit surfaced recurring friction around ia node pruning.",
+            },
+            "2": {
+              text: "We aligned implementation milestones, owners, and acceptance rules.",
+            },
+            "3": {
+              text: "Outcome: delivery became more predictable and quality regressions decreased.",
+            },
+          },
+        },
+        "snapshot-17": {
+          title: "Mobile Session Continuity",
+          tag: "Product",
+          metric: "Drop-off -16%",
+          cards: {
+            "1": {
+              text: "Initial review identified repeated bottlenecks in mobile session continuity.",
+            },
+            "2": {
+              text: "A focused delivery plan was introduced with measurable checkpoints.",
+            },
+            "3": {
+              text: "Outcome: teams iterated faster with clearer decision boundaries.",
+            },
+          },
+        },
+        "snapshot-18": {
+          title: "Layout Rhythm Standard",
+          tag: "Product",
+          metric: "Spacing defects -20%",
+          cards: {
+            "1": {
+              text: "Discovery work highlighted instability across layout rhythm standard.",
+            },
+            "2": {
+              text: "Execution strategy was scoped to reduce risk while preserving momentum.",
+            },
+            "3": {
+              text: "Outcome: the flow stabilized and implementation overhead dropped.",
+            },
+          },
+        },
+        "snapshot-19": {
+          title: "Debug Context Panels",
+          tag: "Engineering",
+          metric: "Bug triage speed +31%",
+          cards: {
+            "1": {
+              text: "Field feedback exposed inconsistent behavior in debug context panels.",
+            },
+            "2": {
+              text: "Workstreams were reorganized to improve traceability and ownership.",
+            },
+            "3": {
+              text: "Outcome: consistency improved while keeping the rollout maintainable.",
+            },
+          },
+        },
+        "snapshot-20": {
+          title: "Template Bootstrapping Flow",
+          tag: "Engineering",
+          metric: "Setup overhead -36%",
+          cards: {
+            "1": {
+              text: "Cross-team analysis flagged avoidable complexity in template bootstrapping flow.",
+            },
+            "2": {
+              text: "A shared implementation path was established across involved teams.",
+            },
+            "3": {
+              text: "Outcome: operational confidence increased across subsequent releases.",
+            },
+          },
+        },
+        "snapshot-21": {
+          title: "Automation Runbook",
+          tag: "Operations",
+          metric: "Manual tasks -35%",
+          cards: {
+            "1": {
+              text: "Baseline audit surfaced recurring friction around automation runbook.",
+            },
+            "2": {
+              text: "We aligned implementation milestones, owners, and acceptance rules.",
+            },
+            "3": {
+              text: "Outcome: delivery became more predictable and quality regressions decreased.",
+            },
+          },
+        },
+        "snapshot-22": {
+          title: "Pipeline Visibility Expansion",
+          tag: "Operations",
+          metric: "Incident detection +22%",
+          cards: {
+            "1": {
+              text: "Initial review identified repeated bottlenecks in pipeline visibility expansion.",
+            },
+            "2": {
+              text: "A focused delivery plan was introduced with measurable checkpoints.",
+            },
+            "3": {
+              text: "Outcome: teams iterated faster with clearer decision boundaries.",
+            },
+          },
+        },
+        "snapshot-23": {
+          title: "Security Consent Guardrails",
+          tag: "Operations",
+          metric: "Policy escapes -30%",
+          cards: {
+            "1": {
+              text: "Discovery work highlighted instability across security consent guardrails.",
+            },
+            "2": {
+              text: "Execution strategy was scoped to reduce risk while preserving momentum.",
+            },
+            "3": {
+              text: "Outcome: the flow stabilized and implementation overhead dropped.",
+            },
+          },
+        },
+        "snapshot-24": {
+          title: "UX Pattern Library Refresh",
+          tag: "Design System",
+          metric: "Pattern reuse +28%",
+          cards: {
+            "1": {
+              text: "Field feedback exposed inconsistent behavior in ux pattern library refresh.",
+            },
+            "2": {
+              text: "Workstreams were reorganized to improve traceability and ownership.",
+            },
+            "3": {
+              text: "Outcome: consistency improved while keeping the rollout maintainable.",
+            },
+          },
+        },
+        "snapshot-25": {
+          title: "Product Narrative Blocks",
+          tag: "Product",
+          metric: "Value clarity +19%",
+          cards: {
+            "1": {
+              text: "Cross-team analysis flagged avoidable complexity in product narrative blocks.",
+            },
+            "2": {
+              text: "A shared implementation path was established across involved teams.",
+            },
+            "3": {
+              text: "Outcome: operational confidence increased across subsequent releases.",
+            },
+          },
+        },
+        "snapshot-26": {
+          title: "Release Calendar Discipline",
+          tag: "Operations",
+          metric: "Missed windows -26%",
+          cards: {
+            "1": {
+              text: "Baseline audit surfaced recurring friction around release calendar discipline.",
+            },
+            "2": {
+              text: "We aligned implementation milestones, owners, and acceptance rules.",
+            },
+            "3": {
+              text: "Outcome: delivery became more predictable and quality regressions decreased.",
+            },
+          },
+        },
+        "snapshot-27": {
+          title: "Documentation Content Taxonomy",
+          tag: "Engineering",
+          metric: "Search misses -24%",
+          cards: {
+            "1": {
+              text: "Initial review identified repeated bottlenecks in documentation content taxonomy.",
+            },
+            "2": {
+              text: "A focused delivery plan was introduced with measurable checkpoints.",
+            },
+            "3": {
+              text: "Outcome: teams iterated faster with clearer decision boundaries.",
+            },
+          },
+        },
+        "snapshot-28": {
+          title: "Dev Loop Resource Profiling",
+          tag: "Engineering",
+          metric: "CPU spikes -18%",
+          cards: {
+            "1": {
+              text: "Discovery work highlighted instability across dev loop resource profiling.",
+            },
+            "2": {
+              text: "Execution strategy was scoped to reduce risk while preserving momentum.",
+            },
+            "3": {
+              text: "Outcome: the flow stabilized and implementation overhead dropped.",
+            },
+          },
+        },
+        "snapshot-29": {
+          title: "Test Scenario Mapping",
+          tag: "Operations",
+          metric: "Coverage gaps -21%",
+          cards: {
+            "1": {
+              text: "Field feedback exposed inconsistent behavior in test scenario mapping.",
+            },
+            "2": {
+              text: "Workstreams were reorganized to improve traceability and ownership.",
+            },
+            "3": {
+              text: "Outcome: consistency improved while keeping the rollout maintainable.",
+            },
+          },
+        },
+        "snapshot-30": {
+          title: "Inclusive Interaction Pass",
+          tag: "Design System",
+          metric: "Keyboard issues -32%",
+          cards: {
+            "1": {
+              text: "Cross-team analysis flagged avoidable complexity in inclusive interaction pass.",
+            },
+            "2": {
+              text: "A shared implementation path was established across involved teams.",
+            },
+            "3": {
+              text: "Outcome: operational confidence increased across subsequent releases.",
+            },
+          },
+        },
+        "snapshot-31": {
+          title: "Mobile Navigation Compact Mode",
+          tag: "Product",
+          metric: "Thumb travel -15%",
+          cards: {
+            "1": {
+              text: "Baseline audit surfaced recurring friction around mobile navigation compact mode.",
+            },
+            "2": {
+              text: "We aligned implementation milestones, owners, and acceptance rules.",
+            },
+            "3": {
+              text: "Outcome: delivery became more predictable and quality regressions decreased.",
+            },
+          },
+        },
+        "snapshot-32": {
+          title: "Workflow Automation Controls",
+          tag: "Operations",
+          metric: "Retry cycles -23%",
+          cards: {
+            "1": {
+              text: "Initial review identified repeated bottlenecks in workflow automation controls.",
+            },
+            "2": {
+              text: "A focused delivery plan was introduced with measurable checkpoints.",
+            },
+            "3": {
+              text: "Outcome: teams iterated faster with clearer decision boundaries.",
+            },
+          },
+        },
+        "author-1": {
+          title: "AristoByte Team",
+          tag: "Engineering",
+          metric: "Active Stream",
+          cards: {
+            "1": {
+              text: "AristoByte Team",
+            },
+            "2": {
+              text: "Engineering",
+            },
+            "3": {
+              text: "DX & architecture",
+            },
+          },
+        },
+        "author-2": {
+          title: "AristoByte Team",
+          tag: "Design",
+          metric: "Active Stream",
+          cards: {
+            "1": {
+              text: "AristoByte Team",
+            },
+            "2": {
+              text: "Design",
+            },
+            "3": {
+              text: "UI systems & usability",
+            },
+          },
+        },
+        "author-3": {
+          title: "AristoByte Team",
+          tag: "Product",
+          metric: "Active Stream",
+          cards: {
+            "1": {
+              text: "AristoByte Team",
+            },
+            "2": {
+              text: "Product",
+            },
+            "3": {
+              text: "Roadmap & delivery",
+            },
+          },
+        },
       },
       snapshots: {
         "1": {
@@ -1089,23 +1877,6 @@ export const EN_GB = {
           problem: "Multiple product surfaces felt disconnected.",
           approach: "Aligned visual language and information hierarchy.",
           outcome: "Clearer user journey and stronger product narrative.",
-        },
-      },
-      separators: {
-        notes: {
-          kicker: "Insights Track",
-          title: "Engineering Notes",
-          description:
-            "Architecture decisions, migrations, and release-level implementation updates.",
-          cta: "Open Engineering Notes",
-        },
-        apps: {
-          kicker: "Product Surface",
-          title: "Explore AristoByte Apps",
-          description:
-            "Review all products and how each stream connects with the case studies above.",
-          "primary-cta": "Open Product Overview",
-          "secondary-cta": "Open Source Radar",
         },
       },
       authors: {
@@ -1163,11 +1934,13 @@ export const EN_GB = {
       },
       analytics: {
         label: "Analytics",
-        description: "Helps us understand traffic and improve product decisions.",
+        description:
+          "Helps us understand traffic and improve product decisions.",
       },
       marketing: {
         label: "Marketing",
-        description: "Used for campaign measurement and ad-related integrations.",
+        description:
+          "Used for campaign measurement and ad-related integrations.",
       },
     },
   },

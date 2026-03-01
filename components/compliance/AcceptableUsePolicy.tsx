@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
+import { SmartLink } from "@/components/ui";
 
 import { GoBackButton } from "./GoBackButton";
 
@@ -22,9 +22,9 @@ export const AcceptableUsePolicy = () => (
           This Acceptable Use Policy (&quot;Policy&quot;) is part of our&nbsp;
           AristoByte &nbsp;(&quot;Legal Terms&quot;) and should therefore be
           read alongside our main Legal Terms:&nbsp;
-          <NextLink className="compliance__link" href="/terms-and-conditions">
+          <SmartLink className="compliance__link" href="/terms-and-conditions">
             https://aristobyte.com/terms-and-conditions
-          </NextLink>
+          </SmartLink>
           . If you do not agree with these Legal Terms, please refrain from
           using our Services. Your continued use of our Services implies
           acceptance of these Legal Terms.

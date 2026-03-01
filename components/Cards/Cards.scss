@@ -1,0 +1,112 @@
+@use "../../styles/settings" as *;
+
+.cards {
+  align-items: stretch;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  > li {
+    width: 100%;
+  }
+
+  &.features,
+  &.apps-roadmap,
+  &.apps-products,
+  &.case-studies-authors,
+  &.case-studies-snapshots,
+  &.contact,
+  &.engineering-namespaces,
+  &.engineering-tooling,
+  &.engineering-notes-namespaces,
+  &.engineering-notes,
+  &.featured-insights,
+  &.insights-social,
+  &.ui-suite,
+  &.community-overview,
+  &.community-contribute,
+  &.community-discussions,
+  &.community-showcase,
+  &.community-resources-hub {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: space-between;
+    width: 100%;
+
+    > li {
+      flex: 1 1 calc(100% - 20px);
+
+      > * {
+        height: 100%;
+      }
+    }
+  }
+
+  &.featured-insights {
+    gap: 12px;
+  }
+
+  @media screen and (min-width: $media-tablet) {
+    flex-direction: row;
+  }
+
+  @media screen and (min-width: $media-sm) {
+    &.features > li,
+    &.apps-roadmap > li,
+    &.apps-products > li,
+    &.case-studies-authors > li,
+    &.case-studies-snapshots > li,
+    &.contact > li,
+    &.engineering-namespaces > li,
+    &.engineering-tooling > li,
+    &.engineering-notes-namespaces > li,
+    &.featured-insights > li,
+    &.insights-social > li,
+    &.ui-suite > li,
+    &.community-overview > li,
+    &.community-contribute > li,
+    &.community-discussions > li,
+    &.community-showcase > li,
+    &.community-resources-hub > li {
+      flex: 1 1 calc(50% - 20px);
+    }
+  }
+
+  @media screen and (min-width: $media-md) {
+    &.engineering-namespaces > li,
+    &.engineering-notes-namespaces > li {
+      flex: 1 1 calc((100% - 20px) / 2);
+    }
+
+    &.apps-products > li,
+    &.case-studies-authors > li,
+    &.case-studies-snapshots > li,
+    &.engineering-tooling > li {
+      flex: 1 1 calc((100% - 40px) / 3);
+    }
+
+    &.featured-insights > li {
+      flex: 1 1 calc((100% - 24px) / 3);
+    }
+
+    &.apps-products {
+      justify-content: center;
+
+      > li {
+        max-width: 360px;
+      }
+    }
+  }
+
+  @media screen and (min-width: $media-lg) {
+    &.features > li,
+    &.insights-social > li,
+    &.ui-suite > li {
+      flex: 1 1 calc(25% - 20px);
+    }
+  }
+}

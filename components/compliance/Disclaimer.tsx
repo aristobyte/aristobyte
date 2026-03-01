@@ -1,5 +1,5 @@
 import * as React from "react";
-import NextLink from "next/link";
+import { SmartLink } from "@/components/ui";
 
 import { GoBackButton } from "./GoBackButton";
 
@@ -22,9 +22,9 @@ export const Disclaimer = () => (
           <p className="compliance__par">
             The information provided by <b>AristoByte</b>
             &nbsp;(&quot;we,&quot; &quot;us,&quot; or &quot;our&quot;) on&nbsp;
-            <NextLink className="compliance__link" href="/">
+            <SmartLink className="compliance__link" href="/">
               https://aristobyte.com
-            </NextLink>
+            </SmartLink>
             &nbsp;(the &quot;Site&quot;) and our mobile application &nbsp;is for
             general informational purposes only. All information on the Site and
             our mobile application &nbsp;is provided in good faith, however we

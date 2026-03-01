@@ -1,22 +1,21 @@
 "use client";
 
 import * as React from "react";
-import NextLink from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
-import { Icons } from "@aristobyte-ui/utils";
-import { type HeaderMenuItem, MenuList, useConfig } from "@config";
-import { CdnIcon } from "@/components/CdnIcon";
+import { SmartLink } from "@/components";
+import { type HeaderMenuItem, MenuList, useConfig, Icons } from "@config";
 import { useTranslate } from "@/context";
+
 import { DesktopDropdown } from "./DesktopDropdown";
 import { MenuListType } from "./MenuList";
 
 import "./Header.scss";
 
 export const Header = () => {
+  const { t } = useTranslate();
   const headerId = React.useId();
   const config = useConfig();
-  const { t } = useTranslate();
   const pathname = usePathname();
   const router = useRouter();
   const [menuOpen, setMenuOpen] = React.useState(false);
@@ -25,30 +24,42 @@ export const Header = () => {
   const [desktopDropdownList, setDesktopDropdownList] = React.useState<
     MenuList.APPS | MenuList.COMMUNITY | MenuList.INSIGHTS | null
   >(null);
-  const [desktopDropdownRenderedList, setDesktopDropdownRenderedList] = React.useState<
-    MenuList.APPS | MenuList.COMMUNITY | MenuList.INSIGHTS | null
-  >(null);
-  const [desktopDropdownContentKey, setDesktopDropdownContentKey] = React.useState(0);
+  const [desktopDropdownRenderedList, setDesktopDropdownRenderedList] =
+    React.useState<
+      MenuList.APPS | MenuList.COMMUNITY | MenuList.INSIGHTS | null
+    >(null);
+  const [desktopDropdownContentKey, setDesktopDropdownContentKey] =
+    React.useState(0);
   const [desktopDropdownPos, setDesktopDropdownPos] = React.useState({
     top: 0,
     left: 0,
     minWidth: 250,
   });
   const desktopButtonRefs = React.useRef<
-    Partial<Record<MenuList.APPS | MenuList.COMMUNITY | MenuList.INSIGHTS, HTMLButtonElement | null>>
+    Partial<
+      Record<
+        MenuList.APPS | MenuList.COMMUNITY | MenuList.INSIGHTS,
+        HTMLButtonElement | null
+      >
+    >
   >({});
   const currentListData = config.header.menuLists[currentList];
   const getDesktopMenuId = React.useCallback(
-    (list: MenuList.APPS | MenuList.COMMUNITY | MenuList.INSIGHTS) => `${headerId}-${list}-menu`,
+    (list: MenuList.APPS | MenuList.COMMUNITY | MenuList.INSIGHTS) =>
+      `${headerId}-${list}-menu`,
     [headerId],
   );
 
   const mobileTitle = React.useMemo(() => {
     if (pathname === "/") return t("header.brand");
-    if (pathname.startsWith("/apps/aristobyte-ui-cli")) return t("header.nav.aristobyte-ui-cli");
-    if (pathname.startsWith("/apps/aristobyte-ui")) return t("header.nav.aristobyte-ui");
-    if (pathname.startsWith("/apps/aristo-badges")) return t("header.nav.aristo-badges");
-    if (pathname.startsWith("/apps/aristo-repo")) return t("header.nav.aristo-repo");
+    if (pathname.startsWith("/apps/aristobyte-ui-cli"))
+      return t("header.nav.aristobyte-ui-cli");
+    if (pathname.startsWith("/apps/aristobyte-ui"))
+      return t("header.nav.aristobyte-ui");
+    if (pathname.startsWith("/apps/aristo-badges"))
+      return t("header.nav.aristo-badges");
+    if (pathname.startsWith("/apps/aristo-repo"))
+      return t("header.nav.aristo-repo");
     if (pathname.startsWith("/apps")) return t("header.nav.apps");
     if (pathname.startsWith("/community/contribute")) {
       return t("header.nav.community-contribute");
@@ -248,7 +259,11 @@ export const Header = () => {
           <button
             type="button"
             className={`header__mobile-square header__mobile-square--left ${menuOpen ? "header__mobile-square--open" : ""}`}
-            aria-label={menuOpen ? t("header.actions.go-back") : t("header.actions.go-home")}
+            aria-label={
+              menuOpen
+                ? t("header.actions.go-back")
+                : t("header.actions.go-home")
+            }
             disabled={menuOpen && !currentListData.goBack}
             onClick={() => {
               if (menuOpen) {
@@ -273,7 +288,7 @@ export const Header = () => {
 
         <div className="header__mobile-title">{mobileTitle}</div>
 
-        <NextLink href="/" className="header__logo header__logo--desktop">
+        <SmartLink href="/" className="header__logo header__logo--desktop">
           <span className="header__logo-icon">
             <span className="header__logo-icon-container">
               <span className="header__logo-glyph">
@@ -282,7 +297,7 @@ export const Header = () => {
             </span>
           </span>
           <span className="header__logo-text">{t("header.brand")}</span>
-        </NextLink>
+        </SmartLink>
 
         <button
           className="header__toggle"
@@ -295,18 +310,22 @@ export const Header = () => {
           <span className="header__toggle-icon-wrap">
             <span className="header__toggle-icon header__toggle-icon--menu">
               <span className="header__toggle-glyph">
-                <CdnIcon name="lucide:menu" size={22} />
+                {Icons.Menu({ size: 22 })}
               </span>
             </span>
             <span className="header__toggle-icon header__toggle-icon--close">
               <span className="header__toggle-glyph">
-                <CdnIcon name="lucide:x" size={22} />
+                {Icons.X({ size: 22 })}
               </span>
             </span>
           </span>
         </button>
 
-        <nav id="header-nav" className="header__nav" aria-label={t("header.actions.primary-nav")}>
+        <nav
+          id="header-nav"
+          className="header__nav"
+          aria-label={t("header.actions.primary-nav")}
+        >
           <ul
             className={`header__list header__list--${menuOpen ? "opened" : "closed"}`}
           >
@@ -333,21 +352,21 @@ export const Header = () => {
               getButtonExpanded={(item) =>
                 Boolean(
                   item.nextList &&
-                    (item.nextList === MenuList.APPS ||
-                      item.nextList === MenuList.COMMUNITY ||
-                      item.nextList === MenuList.INSIGHTS) &&
-                    isDesktop &&
-                    desktopDropdownList === item.nextList,
+                  (item.nextList === MenuList.APPS ||
+                    item.nextList === MenuList.COMMUNITY ||
+                    item.nextList === MenuList.INSIGHTS) &&
+                  isDesktop &&
+                  desktopDropdownList === item.nextList,
                 )
               }
               isButtonActive={(item) =>
                 Boolean(
                   item.nextList &&
-                    (item.nextList === MenuList.APPS ||
-                      item.nextList === MenuList.COMMUNITY ||
-                      item.nextList === MenuList.INSIGHTS) &&
-                    isDesktop &&
-                    desktopDropdownList === item.nextList,
+                  (item.nextList === MenuList.APPS ||
+                    item.nextList === MenuList.COMMUNITY ||
+                    item.nextList === MenuList.INSIGHTS) &&
+                  isDesktop &&
+                  desktopDropdownList === item.nextList,
                 )
               }
             />

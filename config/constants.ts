@@ -12,17 +12,36 @@ export enum Align {
   RIGHT = "right",
 }
 
-export enum Title {
-  H1 = "h1",
-  H2 = "h2",
-  H3 = "h3",
-  H4 = "h4",
+export enum HeroIcons {
+  COMPONENT = "component",
+  IMAGE = "image",
+}
+
+export enum CardsAppearance {
+  Article = "article",
+  SnapshotFlow = "snapshot-flow",
+  EngineeringNamespace = "engineering-namespace",
+  MetaEntry = "meta-entry",
+  Glassy = "glassy",
+  ShowcasePanel = "showcase-panel",
+  Solid = "solid",
+  Elevated = "elevated",
+  TopAccent = "top-accent",
+  InlineAccentLink = "inline-accent-link",
+  PillBadge = "pill-badge",
+  Contact = "contact",
+  InfoActionCard = "info-action-card",
+}
+
+export enum ModalEvents {
+  AppsProductDetails = "apps-product-details",
 }
 
 export enum SectionNamespace {
   AppsHighlights = "apps-highlights",
   AppsProducts = "apps-products",
   AppsRoadmap = "apps-roadmap",
+  Authors = "authors",
   CaseStudies = "case-studies",
   CommunityContribute = "community-contribute",
   CommunityDiscussions = "community-discussions",
@@ -32,11 +51,12 @@ export enum SectionNamespace {
   CommunityShowcase = "community-showcase",
   ComplianceMap = "compliance-map",
   Contact = "contact",
+  EngineeringNamespaces = "engineering-namespaces",
+  EngineeringTooling = "engineering-tooling",
   EngineeringNotes = "engineering-notes",
   FeaturedInsights = "featured-insights",
   Features = "features",
   HomeCommunity = "home-community",
-  HomeCta = "home-cta",
   HomeProcess = "home-process",
   HomeServices = "home-services",
   HomeStack = "home-stack",
@@ -50,4 +70,8 @@ export enum SectionNamespace {
   UIComponentsPreview = "ui-components-preview",
   UIOverview = "ui-overview",
   UISuite = "ui-suite",
+}
+
+export enum Terminals {
+  AristoByteUICLI = "aristobyte-ui-cli",
 }

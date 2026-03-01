@@ -35,7 +35,9 @@ export type CookieConsentProviderPropsType = {
   children: React.ReactNode;
 };
 
-export const CookieConsentProvider = ({ children }: CookieConsentProviderPropsType) => {
+export const CookieConsentProvider = ({
+  children,
+}: CookieConsentProviderPropsType) => {
   const [isReady, setIsReady] = React.useState(false);
   const [state, setState] = React.useState<CookieConsentStateType | null>(null);
 
@@ -73,10 +75,7 @@ export const CookieConsentProvider = ({ children }: CookieConsentProviderPropsTy
   const savePreferences = React.useCallback(
     (preferences: Partial<CookieConsentPreferencesType>) => {
       updateState(
-        buildConsentState({
-          ...DEFAULT_COOKIE_PREFERENCES,
-          ...preferences,
-        }),
+        buildConsentState({ ...DEFAULT_COOKIE_PREFERENCES, ...preferences }),
       );
     },
     [updateState],
@@ -103,10 +102,21 @@ export const CookieConsentProvider = ({ children }: CookieConsentProviderPropsTy
       rejectNonEssential,
       savePreferences,
     }),
-    [acceptAll, isReady, rejectNonEssential, savePreferences, shouldLoadCategory, state],
+    [
+      acceptAll,
+      isReady,
+      rejectNonEssential,
+      savePreferences,
+      shouldLoadCategory,
+      state,
+    ],
   );
 
-  return <CookieConsentContext.Provider value={value}>{children}</CookieConsentContext.Provider>;
+  return (
+    <CookieConsentContext.Provider value={value}>
+      {children}
+    </CookieConsentContext.Provider>
+  );
 };
 
 export const useCookieConsent = () => React.useContext(CookieConsentContext);
