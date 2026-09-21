@@ -12,14 +12,14 @@ export default function AristoRepoPage() {
       <Hero
         withGradient
         icons={apps.heroIcons["aristo-repo"]}
-        title="apps.products.pages.aristo-repo.hero.title"
-        subtitle="apps.products.pages.aristo-repo.hero.subtitle"
-        description="apps.products.pages.aristo-repo.hero.description"
+        titleKey="apps.products.pages.aristo-repo.hero.title"
+        subtitleKey="apps.products.pages.aristo-repo.hero.subtitle"
+        descriptionKey="apps.products.pages.aristo-repo.hero.description"
       />
       <Section
         namespace={SectionNamespace.ProductDetails}
-        title={{ text: details.titleKey }}
-        description={{ text: details.descriptionKey }}
+        title={{ textKey: details.titleKey }}
+        description={{ textKey: details.descriptionKey }}
         links={details.links}
       >
         <Cards appearance={CardsAppearance.Solid} cards={details.features} />

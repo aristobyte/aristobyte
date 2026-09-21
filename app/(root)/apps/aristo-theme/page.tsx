@@ -12,15 +12,15 @@ export default function AristoThemePage() {
       <Hero
         withGradient
         icons={apps.heroIcons["aristo-theme"]}
-        title="apps.products.pages.aristo-theme.hero.title"
-        subtitle="apps.products.pages.aristo-theme.hero.subtitle"
-        description="apps.products.pages.aristo-theme.hero.description"
+        titleKey="apps.products.pages.aristo-theme.hero.title"
+        subtitleKey="apps.products.pages.aristo-theme.hero.subtitle"
+        descriptionKey="apps.products.pages.aristo-theme.hero.description"
       />
       <Section
         icons={details.icons}
         namespace={SectionNamespace.ProductDetails}
-        title={{ text: details.titleKey }}
-        description={{ text: details.descriptionKey }}
+        title={{ textKey: details.titleKey }}
+        description={{ textKey: details.descriptionKey }}
         links={details.links}
       >
         <Cards appearance={CardsAppearance.Solid} cards={details.features} />

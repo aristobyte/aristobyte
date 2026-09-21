@@ -11,14 +11,14 @@ export default function CommunityResourcesPage() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="community.resources-hub.hero.title"
-        subtitle="community.resources-hub.hero.subtitle"
-        description="community.resources-hub.hero.description"
+        titleKey="community.resources-hub.hero.title"
+        subtitleKey="community.resources-hub.hero.subtitle"
+        descriptionKey="community.resources-hub.hero.description"
       />
       <Section
         namespace={SectionNamespace.CommunityResourcesHub}
-        title={{ text: "community.resources-hub.section.title" }}
-        description={{ text: "community.resources-hub.section.description" }}
+        title={{ textKey: "community.resources-hub.section.title" }}
+        description={{ textKey: "community.resources-hub.section.description" }}
       >
         <Cards
           appearance={CardsAppearance.InfoActionCard}

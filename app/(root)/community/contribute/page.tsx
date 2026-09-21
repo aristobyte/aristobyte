@@ -11,14 +11,14 @@ export default function CommunityContributePage() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="community.contribute.hero.title"
-        subtitle="community.contribute.hero.subtitle"
-        description="community.contribute.hero.description"
+        titleKey="community.contribute.hero.title"
+        subtitleKey="community.contribute.hero.subtitle"
+        descriptionKey="community.contribute.hero.description"
       />
       <Section
         namespace={SectionNamespace.CommunityContribute}
-        title={{ text: "community.contribute.section.title" }}
-        description={{ text: "community.contribute.section.description" }}
+        title={{ textKey: "community.contribute.section.title" }}
+        description={{ textKey: "community.contribute.section.description" }}
       >
         <Cards
           appearance={CardsAppearance.InfoActionCard}

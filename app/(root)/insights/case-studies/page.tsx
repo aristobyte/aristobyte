@@ -20,14 +20,14 @@ export default function CaseStudiesPage() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="insights.case-studies.hero.title"
-        subtitle="insights.case-studies.hero.subtitle"
-        description="insights.case-studies.hero.description"
+        titleKey="insights.case-studies.hero.title"
+        subtitleKey="insights.case-studies.hero.subtitle"
+        descriptionKey="insights.case-studies.hero.description"
       />
       <Section
         icons={insights.caseStudies.icons}
         namespace={SectionNamespace.CaseStudies}
-        title={{ text: "insights.case-studies.section.title" }}
+        title={{ textKey: "insights.case-studies.section.title" }}
       >
         <Tabs
           className="case-studies__tabs"
@@ -71,10 +71,10 @@ export default function CaseStudiesPage() {
                     },
                   ]}
                   labelKeys={{
-                    item: "insights.case-studies.labels.snapshot",
-                    previous: "insights.social.slider.previous",
-                    next: "insights.social.slider.next",
-                    goTo: "insights.social.slider.go-to",
+                    itemKey: "insights.case-studies.labels.snapshot",
+                    previousKey: "insights.social.slider.previous",
+                    nextKey: "insights.social.slider.next",
+                    goToKey: "insights.social.slider.go-to",
                   }}
                   showDots
                   dotMode="page"
@@ -95,7 +95,7 @@ export default function CaseStudiesPage() {
       </Section>
       <Section
         namespace={SectionNamespace.Authors}
-        title={{ text: "insights.case-studies.authors.title" }}
+        title={{ textKey: "insights.case-studies.authors.title" }}
       >
         <Cards
           appearance={CardsAppearance.SnapshotFlow}

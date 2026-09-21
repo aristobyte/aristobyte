@@ -11,14 +11,14 @@ export default function CommunityShowcasePage() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="community.showcase.hero.title"
-        subtitle="community.showcase.hero.subtitle"
-        description="community.showcase.hero.description"
+        titleKey="community.showcase.hero.title"
+        subtitleKey="community.showcase.hero.subtitle"
+        descriptionKey="community.showcase.hero.description"
       />
       <Section
         namespace={SectionNamespace.CommunityShowcase}
-        title={{ text: "community.showcase.section.title" }}
-        description={{ text: "community.showcase.section.description" }}
+        title={{ textKey: "community.showcase.section.title" }}
+        description={{ textKey: "community.showcase.section.description" }}
       >
         <Cards
           appearance={CardsAppearance.InfoActionCard}

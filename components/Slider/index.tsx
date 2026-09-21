@@ -45,10 +45,10 @@ type SliderPropsType = {
   pauseOnHover?: boolean;
   transitionMs?: number;
   labelKeys?: {
-    item?: string;
-    previous?: string;
-    next?: string;
-    goTo?: string;
+    itemKey?: string;
+    previousKey?: string;
+    nextKey?: string;
+    goToKey?: string;
   };
 };
 
@@ -436,7 +436,7 @@ export const Slider = ({
             type="button"
             onClick={previous}
             disabled={hideControls || (!infinite && isAtStart)}
-            aria-label={`${t(labelKeys?.previous ?? "")} ${t(labelKeys?.item ?? "")}`.trim()}
+            aria-label={`${t(labelKeys?.previousKey ?? "")} ${t(labelKeys?.itemKey ?? "")}`.trim()}
           >
             <Icons.ArrowLeft size={18} />
           </button>
@@ -448,7 +448,7 @@ export const Slider = ({
             type="button"
             onClick={next}
             disabled={hideControls || (!infinite && isAtEnd)}
-            aria-label={`${t(labelKeys?.next ?? "")} ${t(labelKeys?.item ?? "")}`.trim()}
+            aria-label={`${t(labelKeys?.nextKey ?? "")} ${t(labelKeys?.itemKey ?? "")}`.trim()}
           >
             <Icons.ArrowRight size={18} />
           </button>
@@ -467,7 +467,7 @@ export const Slider = ({
                 role="tab"
                 className="slider__dot"
                 data-active={dotActive}
-                aria-label={`${t(labelKeys?.goTo ?? "")} ${t(labelKeys?.item ?? "")} ${index + 1}`.trim()}
+                aria-label={`${t(labelKeys?.goToKey ?? "")} ${t(labelKeys?.itemKey ?? "")} ${index + 1}`.trim()}
                 onClick={() => onDotClick(index)}
               />
             );

@@ -5,6 +5,7 @@ import localFont from "next/font/local";
 import { AppLayout } from "@/components/AppLayout";
 import { HtmlMeta, structuredData, viewport as viewportConfig } from "@/data";
 import { ClientProviders } from "./client-providers";
+
 import "./globals.scss";
 
 const workSans = localFont({
@@ -133,7 +134,9 @@ export default function RootLayout({
           content={process.env.NEXT_PUBLIC_FACEBOOK_DOMAIN_VERIFICATION}
         />
       </head>
-      <body className={`${workSans.variable} ${unisonPro.variable} ${righteous.variable}`}>
+      <body
+        className={`${workSans.variable} ${unisonPro.variable} ${righteous.variable}`}
+      >
         <ClientProviders>
           <AppLayout>{children}</AppLayout>
         </ClientProviders>

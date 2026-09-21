@@ -684,7 +684,8 @@ export const Config = {
       "aristobyte-ui": {
         details: {
           titleKey: "apps.products.pages.aristobyte-ui.details.title",
-          descriptionKey: "apps.products.pages.aristobyte-ui.details.description",
+          descriptionKey:
+            "apps.products.pages.aristobyte-ui.details.description",
           links: [
             {
               appearance: "pill" as const,
@@ -695,7 +696,8 @@ export const Config = {
             {
               appearance: "pill" as const,
               icon: "GithubBrand",
-              labelKey: "apps.products.pages.aristobyte-ui.details.links.github",
+              labelKey:
+                "apps.products.pages.aristobyte-ui.details.links.github",
               href: UsefulLinks["aristobyte-ui-github-project"],
             },
             {
@@ -1016,7 +1018,8 @@ export const Config = {
             {
               appearance: "pill" as const,
               icon: "TagOutline",
-              labelKey: "apps.products.pages.aristo-theme.details.links.releases",
+              labelKey:
+                "apps.products.pages.aristo-theme.details.links.releases",
               href: "https://github.com/aristobyte/aristo-theme-vscode-extension/releases",
             },
             {
@@ -1324,24 +1327,28 @@ export const Config = {
     socials: [
       {
         id: "instagram",
+        type: "link" as const,
         href: UsefulLinks["instagram-page"],
         labelKey: "insights.social.links.instagram",
         iconName: "InstagramBrand",
       },
       {
         id: "facebook",
+        type: "link" as const,
         href: UsefulLinks["facebook-page"],
         labelKey: "insights.social.links.facebook",
         iconName: "FacebookBrand",
       },
       {
         id: "linked-in",
+        type: "link" as const,
         href: UsefulLinks["linked-in-page"],
         labelKey: "insights.social.links.linked-in",
         iconName: "LinkedinBrand",
       },
       {
         id: "twitter",
+        type: "link" as const,
         href: UsefulLinks["twitter-page"],
         labelKey: "insights.social.links.twitter",
         iconName: "TwitterBrand",

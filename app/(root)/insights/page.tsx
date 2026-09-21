@@ -11,13 +11,13 @@ export default function Insights() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="insights.hero.title"
-        subtitle="insights.hero.subtitle"
-        description="insights.hero.description"
+        titleKey="insights.hero.title"
+        subtitleKey="insights.hero.subtitle"
+        descriptionKey="insights.hero.description"
       />
       <Section
         namespace={SectionNamespace.FeaturedInsights}
-        title={{ text: "insights.featured.section.title" }}
+        title={{ textKey: "insights.featured.section.title" }}
       >
         <Cards
           appearance={CardsAppearance.Article}
@@ -27,8 +27,8 @@ export default function Insights() {
       </Section>
       <Section
         namespace={SectionNamespace.InsightsVideo}
-        title={{ text: "insights.video.section.title" }}
-        description={{ text: "insights.video.section.description" }}
+        title={{ textKey: "insights.video.section.title" }}
+        description={{ textKey: "insights.video.section.description" }}
       >
         <Video
           placeholderAltKey="insights.video.image-alt"
@@ -37,22 +37,19 @@ export default function Insights() {
       </Section>
       <Section
         namespace={SectionNamespace.InsightsSocial}
-        title={{ text: "insights.social.title" }}
-        description={{ text: "insights.social.description" }}
+        title={{ textKey: "insights.social.title" }}
+        description={{ textKey: "insights.social.description" }}
       >
         <Cards
           appearance={CardsAppearance.TopAccent}
-          cards={insights.socials.map((item) => ({
-            ...item,
-            type: "link" as const,
-          }))}
+          cards={insights.socials}
           className={SectionNamespace.InsightsSocial}
         />
       </Section>
       <Section
         namespace={SectionNamespace.InsightsNewsletter}
-        title={{ text: "insights.newsletter.section.title" }}
-        description={{ text: "insights.newsletter.section.description" }}
+        title={{ textKey: "insights.newsletter.section.title" }}
+        description={{ textKey: "insights.newsletter.section.description" }}
       >
         <Newsletter />
       </Section>

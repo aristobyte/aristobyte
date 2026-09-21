@@ -11,17 +11,17 @@ export default function EngineeringNotesPage() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="insights.engineering-notes.hero.title"
-        subtitle="insights.engineering-notes.hero.subtitle"
-        description="insights.engineering-notes.hero.description"
+        titleKey="insights.engineering-notes.hero.title"
+        subtitleKey="insights.engineering-notes.hero.subtitle"
+        descriptionKey="insights.engineering-notes.hero.description"
       />
 
       <Section
         icons={insights.engineeringNamespaces.icons}
         namespace={SectionNamespace.EngineeringNamespaces}
-        title={{ text: "insights.engineering-notes.sections.namespaces.title" }}
+        title={{ textKey: "insights.engineering-notes.sections.namespaces.title" }}
         description={{
-          text: "insights.engineering-notes.sections.namespaces.description",
+          textKey: "insights.engineering-notes.sections.namespaces.description",
         }}
       >
         <Cards
@@ -34,8 +34,8 @@ export default function EngineeringNotesPage() {
       <Section
         icons={insights.engineeringNotes.icons}
         namespace={SectionNamespace.EngineeringNotes}
-        title={{ text: "insights.engineering-notes.section.title" }}
-        description={{ text: "insights.engineering-notes.section.description" }}
+        title={{ textKey: "insights.engineering-notes.section.title" }}
+        description={{ textKey: "insights.engineering-notes.section.description" }}
       >
         <Tabs
           className={SectionNamespace.EngineeringNotes}

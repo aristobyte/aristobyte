@@ -11,16 +11,16 @@ export default function CommunityOverviewPage() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="community.hero.title"
-        subtitle="community.hero.subtitle"
-        description="community.hero.description"
-        linkText="community.hero.links"
+        titleKey="community.hero.title"
+        subtitleKey="community.hero.subtitle"
+        descriptionKey="community.hero.description"
+        linkTextKey="community.hero.links"
         links={community.hero.links}
       />
       <Section
         namespace={SectionNamespace.CommunityOverview}
-        title={{ text: "community.overview.section.title" }}
-        description={{ text: "community.overview.section.description" }}
+        title={{ textKey: "community.overview.section.title" }}
+        description={{ textKey: "community.overview.section.description" }}
       >
         <Cards
           appearance={CardsAppearance.InfoActionCard}

@@ -11,14 +11,14 @@ export default function Home() {
       <Hero
         withGradient
         icons={apps.heroIcons.default}
-        title="apps.hero.title"
-        subtitle="apps.hero.subtitle"
-        description="apps.hero.description"
+        titleKey="apps.hero.title"
+        subtitleKey="apps.hero.subtitle"
+        descriptionKey="apps.hero.description"
       />
       <Section
         namespace={SectionNamespace.AppsRoadmap}
-        title={{ text: "apps.roadmap.title" }}
-        description={{ text: "apps.roadmap.description" }}
+        title={{ textKey: "apps.roadmap.title" }}
+        description={{ textKey: "apps.roadmap.description" }}
       >
         <Cards
           appearance={CardsAppearance.TopAccent}
@@ -28,8 +28,8 @@ export default function Home() {
       </Section>
       <Section
         namespace={SectionNamespace.AppsProducts}
-        title={{ text: "apps.products.title" }}
-        description={{ text: "apps.products.description" }}
+        title={{ textKey: "apps.products.title" }}
+        description={{ textKey: "apps.products.description" }}
       >
         <Tabs
           className={SectionNamespace.AppsProducts}
@@ -66,8 +66,8 @@ export default function Home() {
       </Section>
       <Section
         namespace={SectionNamespace.AppsHighlights}
-        title={{ text: "apps.highlights.title" }}
-        description={{ text: "apps.highlights.description" }}
+        title={{ textKey: "apps.highlights.title" }}
+        description={{ textKey: "apps.highlights.description" }}
         icons={apps.highlights.icons}
         links={apps.highlights.links}
       />

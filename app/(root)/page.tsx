@@ -19,16 +19,16 @@ export default function Home() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="home.hero.title"
-        subtitle="home.hero.subtitle"
-        description="home.hero.description"
-        linkText="home.hero.links"
+        titleKey="home.hero.title"
+        subtitleKey="home.hero.subtitle"
+        descriptionKey="home.hero.description"
+        linkTextKey="home.hero.links"
         links={home.hero.links}
       />
       <Section
         namespace={SectionNamespace.Features}
-        title={{ text: "home.features.title" }}
-        description={{ text: "home.features.description" }}
+        title={{ textKey: "home.features.title" }}
+        description={{ textKey: "home.features.description" }}
       >
         <Cards
           className={SectionNamespace.Features}
@@ -38,37 +38,37 @@ export default function Home() {
       </Section>
       <Section
         namespace={SectionNamespace.HomeServices}
-        title={{ text: "home.services.title" }}
-        description={{ text: "home.services.description" }}
+        title={{ textKey: "home.services.title" }}
+        description={{ textKey: "home.services.description" }}
       >
         <HomeServices />
       </Section>
       <Section
         namespace={SectionNamespace.HomeProcess}
-        title={{ text: "home.process.title" }}
-        description={{ text: "home.process.description" }}
+        title={{ textKey: "home.process.title" }}
+        description={{ textKey: "home.process.description" }}
       >
         <HomeProcess />
       </Section>
       <Section
         namespace={SectionNamespace.HomeStack}
-        title={{ text: "home.stack.title" }}
-        description={{ text: "home.stack.description" }}
+        title={{ textKey: "home.stack.title" }}
+        description={{ textKey: "home.stack.description" }}
       >
         <HomeStack />
       </Section>
       <Section
         namespace={SectionNamespace.HomeCommunity}
-        title={{ text: "home.community.title" }}
-        description={{ text: "home.community.description" }}
+        title={{ textKey: "home.community.title" }}
+        description={{ textKey: "home.community.description" }}
       >
         <HomeCommunity />
         <HomeCTA />
       </Section>
       <Section
         namespace={SectionNamespace.UIComponentsPreview}
-        title={{ text: "home.ui-components-preview.title" }}
-        description={{ text: "home.ui-components-preview.description" }}
+        title={{ textKey: "home.ui-components-preview.title" }}
+        description={{ textKey: "home.ui-components-preview.description" }}
         links={home.uiComponentsPreview.links}
       />
     </>

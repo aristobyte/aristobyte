@@ -68,7 +68,29 @@
     align-items: center;
     display: inline-flex;
     gap: 12px;
+    transition:
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+      filter 220ms ease;
     width: fit-content;
+
+    &:hover {
+      transform: translateY(-1px);
+
+      .footer__logo-icon {
+        border-color: rgba($logo-color-3, 0.44);
+        box-shadow: 0 0 16px -8px rgba($logo-color-4, 0.85);
+      }
+
+      .footer__logo-text {
+        text-shadow:
+          0 0 5px rgba($logo-color-2, 0.75),
+          0 0 10px rgba($logo-color-3, 0.55);
+      }
+    }
+
+    &:active {
+      transform: scale(0.985);
+    }
   }
 
   &__logo-icon {
@@ -79,6 +101,10 @@
     display: inline-flex;
     height: 40px;
     justify-content: center;
+    transition:
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      transform 220ms ease;
     width: 40px;
   }
 
@@ -93,6 +119,9 @@
     color: $white-color;
     font-family: $font-righteous;
     font-size: clamp(22px, 4vw, 30px);
+    transition:
+      text-shadow 220ms ease,
+      transform 220ms ease;
   }
 
   &__description {

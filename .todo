@@ -15,3 +15,4 @@
 - move all the lalelKey or titleKey into confis instead of having them hardcoded.
 - fix the dirty structure of the translations and config objects. Keep everything sorted for given route section in config, while in the translations get rid of duplications instead of recreating the same structure of the config object.
 - Remove the DROPDOWN component from Header instead use a big menu for desktop which contains not only links but is a big thing with icons etc... remove the dropdown in the apps - instead use just link since we have now modals for each of the app
+- Create a demo component in apps/overview for the AristoBadges.

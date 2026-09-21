@@ -24,12 +24,12 @@ type ImageIconType = {
 type IconType = ComponentIconType | ImageIconType;
 
 export type SectionTitleType = {
-  text: string;
+  textKey: string;
   align?: Align;
 };
 
 export type SectionDescriptionType = {
-  text: string;
+  textKey: string;
   align?: Align;
 };
 
@@ -88,7 +88,7 @@ export const Section = ({
   const { t } = useTranslate();
   const titleAlign = title?.align ?? Align.CENTER;
   const descriptionAlign = description?.align ?? Align.CENTER;
-  const hasHeading = Boolean(title?.text || description || heading);
+  const hasHeading = Boolean(title?.textKey || description || heading);
 
   return (
     <section
@@ -105,18 +105,18 @@ export const Section = ({
             {!!heading && heading}
             {!heading && (
               <>
-                {title?.text && (
+                {title?.textKey && (
                   <h2
                     className={`section__title section__title--${titleAlign} ${namespace}__title`}
                   >
-                    {t(title.text)}
+                    {t(title.textKey)}
                   </h2>
                 )}
-                {description?.text && (
+                {description?.textKey && (
                   <p
                     className={`section__description section__description--${descriptionAlign} ${namespace}__description`}
                   >
-                    {t(description.text)}
+                    {t(description.textKey)}
                   </p>
                 )}
               </>

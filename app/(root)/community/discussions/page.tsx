@@ -11,14 +11,14 @@ export default function CommunityDiscussionsPage() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="community.discussions.hero.title"
-        subtitle="community.discussions.hero.subtitle"
-        description="community.discussions.hero.description"
+        titleKey="community.discussions.hero.title"
+        subtitleKey="community.discussions.hero.subtitle"
+        descriptionKey="community.discussions.hero.description"
       />
       <Section
         namespace={SectionNamespace.CommunityDiscussions}
-        title={{ text: "community.discussions.section.title" }}
-        description={{ text: "community.discussions.section.description" }}
+        title={{ textKey: "community.discussions.section.title" }}
+        description={{ textKey: "community.discussions.section.description" }}
       >
         <Cards
           appearance={CardsAppearance.InfoActionCard}

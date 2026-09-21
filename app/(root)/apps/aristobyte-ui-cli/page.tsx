@@ -17,14 +17,14 @@ export default function AristoByteUICLIPage() {
       <Hero
         withGradient
         icons={apps.heroIcons["aristobyte-ui-cli"]}
-        title="apps.products.pages.aristobyte-ui-cli.hero.title"
-        subtitle="apps.products.pages.aristobyte-ui-cli.hero.subtitle"
-        description="apps.products.pages.aristobyte-ui-cli.hero.description"
+        titleKey="apps.products.pages.aristobyte-ui-cli.hero.title"
+        subtitleKey="apps.products.pages.aristobyte-ui-cli.hero.subtitle"
+        descriptionKey="apps.products.pages.aristobyte-ui-cli.hero.description"
       />
       <Section
         namespace={SectionNamespace.ProductDetails}
-        title={{ text: details.titleKey }}
-        description={{ text: details.descriptionKey }}
+        title={{ textKey: details.titleKey }}
+        description={{ textKey: details.descriptionKey }}
         links={details.links}
         icons={details.icons}
       >

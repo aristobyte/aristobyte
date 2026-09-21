@@ -12,10 +12,10 @@ import "./Hero.scss";
 export type HeroPropsType = {
   withGradient?: boolean;
   icons?: { id: keyof typeof Icons; size?: number }[];
-  subtitle?: string;
-  title?: string;
-  description?: string;
-  linkText?: string;
+  subtitleKey?: string;
+  titleKey?: string;
+  descriptionKey?: string;
+  linkTextKey?: string;
   links?: {
     id: string;
     href: string;
@@ -29,10 +29,10 @@ const offset = -HEADER_SIZE - 20;
 export const Hero = ({
   withGradient,
   icons,
-  subtitle,
-  title,
-  description,
-  linkText,
+  subtitleKey,
+  titleKey,
+  descriptionKey,
+  linkTextKey,
   links,
 }: HeroPropsType) => {
   const { t } = useTranslate();
@@ -55,23 +55,23 @@ export const Hero = ({
                 </span>
               ))}
           </div>
-          {subtitle && (
+          {subtitleKey && (
             <h3 className="hero__subtitle hero__animate hero__animate--subtitle">
-              {t(subtitle)}
+              {t(subtitleKey)}
             </h3>
           )}
-          {title && (
+          {titleKey && (
             <h2 className="hero__title hero__animate hero__animate--title">
-              {t(title)}
+              {t(titleKey)}
             </h2>
           )}
-          {description && (
+          {descriptionKey && (
             <p className="hero__description hero__animate hero__animate--description">
-              {t(description)}
+              {t(descriptionKey)}
             </p>
           )}
         </div>
-        {links && linkText && (
+        {links && linkTextKey && (
           <ul className="hero__links">
             {links.map(({ id, href, type, labelKey }) => (
               <li

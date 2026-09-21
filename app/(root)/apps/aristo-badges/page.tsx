@@ -12,14 +12,14 @@ export default function AristoBadgesPage() {
       <Hero
         withGradient
         icons={apps.heroIcons["aristo-badges"]}
-        title="apps.products.pages.aristo-badges.hero.title"
-        subtitle="apps.products.pages.aristo-badges.hero.subtitle"
-        description="apps.products.pages.aristo-badges.hero.description"
+        titleKey="apps.products.pages.aristo-badges.hero.title"
+        subtitleKey="apps.products.pages.aristo-badges.hero.subtitle"
+        descriptionKey="apps.products.pages.aristo-badges.hero.description"
       />
       <Section
         namespace={SectionNamespace.ProductDetails}
-        title={{ text: details.titleKey }}
-        description={{ text: details.descriptionKey }}
+        title={{ textKey: details.titleKey }}
+        description={{ textKey: details.descriptionKey }}
         links={details.links}
       >
         <Cards appearance={CardsAppearance.Solid} cards={details.features} />

@@ -11,23 +11,23 @@ export default function Contact() {
       <Hero
         withGradient
         icons={heroIcons.default}
-        title="contact.hero.title"
-        subtitle="contact.hero.subtitle"
-        description="contact.hero.description"
-        linkText="contact.hero.links"
+        titleKey="contact.hero.title"
+        subtitleKey="contact.hero.subtitle"
+        descriptionKey="contact.hero.description"
+        linkTextKey="contact.hero.links"
         links={contact.hero.links}
       />
       <Section
         namespace={SectionNamespace.Contact}
-        title={{ text: "contact.hero.title" }}
-        description={{ text: "contact.hero.description" }}
+        title={{ textKey: "contact.hero.title" }}
+        description={{ textKey: "contact.hero.description" }}
       >
         <HomeCommunity />
       </Section>
       <Section
         namespace={SectionNamespace.Contact}
-        title={{ text: "contact.title" }}
-        description={{ text: "contact.description" }}
+        title={{ textKey: "contact.title" }}
+        description={{ textKey: "contact.description" }}
       >
         <Cards
           appearance={CardsAppearance.Contact}

@@ -14,8 +14,8 @@ export const OpenSourceRadar = () => {
   return (
     <Section
       namespace={SectionNamespace.OpenSourceRadar}
-      title={{ text: "insights.open-source-radar.section.title" }}
-      description={{ text: "insights.open-source-radar.section.description" }}
+      title={{ textKey: "insights.open-source-radar.section.title" }}
+      description={{ textKey: "insights.open-source-radar.section.description" }}
     >
       <div className="open-source-radar__grid">
         {insights.openSourceRadar.sections.map((section) => (
