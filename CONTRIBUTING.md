@@ -1,13 +1,9 @@
 # Contributing to AristoByte
 
-Thank you for your interest in contributing to the AristoByte project! We welcome contributions that improve the project, from fixing bugs to adding new features. Please read through this guide to understand how you can contribute effectively.
+Thank you for your interest in improving AristoByte.
 
-## Getting Started
+1. Fork the [repository](https://github.com/aristobyte/aristobyte) and clone your fork locally.
+2. Follow the setup and development guidance in the repository README and use its documented dependency manager.
+3. Create a focused branch, test your change, and open a pull request against the active default branch. Explain the change and how you verified it.
 
-1. **Fork the repository**: Click the "Fork" button on the repository page to make a copy in your GitHub account.
-2. **Clone your forked repository**: Use the following command to clone the repository locally:
-
-   ```bash
-   git clone https://github.com/dhunanyan/aristobyte-website.git
-   cd aristobyte-website
-   ```
+Report vulnerabilities privately according to the [Security Policy](SECURITY.md). Follow the [Code of Conduct](CODE_OF_CONDUCT.md) and never include secrets or personal information in contributions.
